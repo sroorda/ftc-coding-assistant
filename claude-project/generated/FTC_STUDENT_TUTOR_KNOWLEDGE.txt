@@ -1,8 +1,97 @@
 FTC JAVA STUDENT TUTOR — CURRICULUM AND CURATED REFERENCES
 
-Curriculum revision: 3792335
+Curriculum revision: 3c5dadf
 Pinned FTC SDK reference version: 11.2.1
 This bundle excludes instructor and mentor materials.
+Level 6 is reference-only work in progress, not released student work.
+Level 7 is mentor planning only; its planning page is intentionally excluded.
+Source files below reflect the local working tree, including uncommitted edits.
+
+SOURCE INDEX
+README.md
+GETTING_STARTED.md
+CURRICULUM.md
+PROGRAM_ROADMAP.md
+levels/01-java-foundations.md
+levels/02-hardware-lab.md
+levels/03-robot-systems-and-teleop.md
+levels/04-autonomous-motion.md
+levels/05-nonblocking-robot-operations.md
+levels/06-nonblocking-autonomous.md
+docs/student-workflow.md
+docs/java-compatibility.md
+docs/macos-setup.md
+docs/windows-setup.md
+docs/vscode-setup.md
+docs/level-2-setup.md
+docs/control-hub-connection.md
+docs/github-and-git-setup.md
+docs/hardware-lab-contract.md
+docs/robot-code-architecture.md
+docs/season-repository-workflow.md
+claude-project/EXTERNAL_RESOURCES.md
+lessons/01-first-program/README.md
+lessons/01-first-program/src/org/ftc/training/lesson01/RobotStatus.java
+lessons/02-variables-and-math/README.md
+lessons/02-variables-and-math/src/org/ftc/training/lesson02/WheelCalculator.java
+lessons/03-decisions-and-deadbands/README.md
+lessons/03-decisions-and-deadbands/src/org/ftc/training/lesson03/JoystickControl.java
+lessons/04-loops-and-autonomous/README.md
+lessons/04-loops-and-autonomous/src/org/ftc/training/lesson04/AutoSequence.java
+lessons/05-methods-classes-and-tests/README.md
+lessons/05-methods-classes-and-tests/src/org/ftc/training/lesson05/DriveMath.java
+lessons/05-methods-classes-and-tests/src/org/ftc/training/lesson05/DriveMathTest.java
+lessons/06-virtual-intake-project/README.md
+lessons/06-virtual-intake-project/src/org/ftc/training/lesson06/IntakeOutput.java
+lessons/06-virtual-intake-project/src/org/ftc/training/lesson06/VirtualIntakeController.java
+lessons/06-virtual-intake-project/src/org/ftc/training/lesson06/VirtualIntakeControllerTest.java
+lessons/06-virtual-intake-project/src/org/ftc/training/lesson06/VirtualIntakeDemo.java
+level-2/01-first-hardware-opmode/README.md
+level-2/02-telemetry-and-logging/README.md
+level-2/03-positional-servos/README.md
+level-2/04-continuous-rotation-servos/README.md
+level-2/05-touch-sensor/README.md
+level-2/06-color-sensing/README.md
+level-2/07-motors-and-encoders/README.md
+level-2/08-reusable-hardware-code/README.md
+level-3/01-robot-and-field-relative/README.md
+level-3/02-reusable-mecanum-drive/README.md
+level-3/03-imu-orientation-and-heading/README.md
+level-3/04-robot-relative-mecanum-drive/README.md
+level-3/05-field-relative-mecanum-drive/README.md
+level-3/06-driver-controls-and-teleop/README.md
+level-3/07-architecture-and-season-repository/README.md
+level-3/08-drive-subsystem-delivery/README.md
+level-4/01-pedro-installation/README.md
+level-4/02-constants-and-localization/README.md
+level-4/03-tuning-tests/README.md
+level-4/04-hand-built-path/README.md
+level-4/05-visualizer-path/README.md
+level-4/06-review-and-release/README.md
+level-5/01-intake-contract/README.md
+level-5/02-intake-subsystem/README.md
+level-5/03-intake-test-opmode/README.md
+level-5/04-drive-and-intake/README.md
+level-5/05-responsiveness-and-safety/README.md
+level-5/06-review-and-release/README.md
+level-6/01-action-contracts/README.md
+level-6/02-nonblocking-mechanism-actions/README.md
+level-6/03-coordinate-with-states/README.md
+level-6/04-path-callbacks/README.md
+level-6/05-recovery-and-cancellation/README.md
+level-6/06-nonblocking-auto-release/README.md
+FTC-SDK-11.2.1/external/samples/readme.md
+FTC-SDK-11.2.1/external/samples/sample_conventions.md
+FTC-SDK-11.2.1/external/samples/BasicOpMode_Linear.java
+FTC-SDK-11.2.1/external/samples/BasicOpMode_Iterative.java
+FTC-SDK-11.2.1/external/samples/BasicOmniOpMode_Linear.java
+FTC-SDK-11.2.1/external/samples/ConceptTelemetry.java
+FTC-SDK-11.2.1/external/samples/ConceptGamepadEdgeDetection.java
+FTC-SDK-11.2.1/external/samples/SensorTouch.java
+FTC-SDK-11.2.1/external/samples/SensorColor.java
+FTC-SDK-11.2.1/external/samples/RobotAutoDriveByEncoder_Linear.java
+FTC-SDK-11.2.1/external/samples/RobotTeleopMecanumFieldRelativeDrive.java
+FTC-SDK-11.2.1/external/samples/externalhardware/RobotHardware.java
 
 ======================================================================
 BEGIN SOURCE FILE: README.md
@@ -25,14 +114,21 @@ try your own changes, read the results, and explain what you learned.
 |---|---|---|
 | [1 — Java Foundations](levels/01-java-foundations.md) | write and test robot-like Java without hardware | **Ready now** |
 | [2 — Hardware Lab](levels/02-hardware-lab.md) | safely control motors, servos, and sensors | Coming later |
-| [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | drive while operating robot mechanisms | Draft for validation |
-| [4 — Autonomous Motion](levels/04-autonomous-motion.md) | use localization and Pedro Pathing | Draft for validation |
-| [5 — Coordinated Autonomous](levels/05-coordinated-autonomous.md) | run mechanism actions while following paths | Draft for validation |
+| [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | build the drivetrain framework in the Season Repository | Draft for validation |
+| [4 — Autonomous Motion](levels/04-autonomous-motion.md) | install, tune, and use Pedro Pathing | Draft for validation |
+| [5 — Nonblocking Robot Operations](levels/05-nonblocking-robot-operations.md) | operate a verified intake while driving | Draft for validation |
+| 6 — Nonblocking Autonomous | coordinate Pedro paths and intake actions | Planning draft |
+| 7 — Vision | turn camera observations into safe robot decisions | Mentor planning only |
 
 The [Program Roadmap](PROGRAM_ROADMAP.md) shows how the levels fit together.
 
-> **Levels 3–5 are work in progress. Do not attempt them yet.** They require
-> mentor review and validation on the team's current robot before student use.
+> **Levels 3–5 are work in progress. Do not attempt them yet.** Levels 6–7 remain
+> outside the student navigation. All require mentor review and validation on the
+> team's current robot before student use.
+
+Beginning with Lesson 3.7, students need access to the team's Season Repository.
+The course repository continues to provide instructions; all later robot-code work
+and milestone tags belong in the Season Repository.
 
 ## How you will use AI
 
@@ -202,30 +298,37 @@ BEGIN SOURCE FILE: PROGRAM_ROADMAP.md
 
 # Your Robotics Programming Roadmap
 
-You will build your robotics skills in five levels. Each level adds one new layer,
+You will build your robotics skills in seven levels. Each level adds one new layer,
 so you understand the code beneath the robot behavior instead of only copying a
 finished solution.
 
-## The five levels
+## The seven levels
 
 | Level | Your challenge | Status |
 |---|---|---|
 | [1 — Java Foundations](levels/01-java-foundations.md) | write, test, debug, and explain robot-like Java | **Ready now** |
 | [2 — Hardware Lab](levels/02-hardware-lab.md) | safely command and observe one device at a time | Coming later |
-| [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | drive while operating a robot mechanism | Draft for robot validation |
-| [4 — Autonomous Motion](levels/04-autonomous-motion.md) | create and tune reliable autonomous paths | Draft for robot/version validation |
-| [5 — Coordinated Autonomous](levels/05-coordinated-autonomous.md) | coordinate mechanisms with path following | Draft for integrated validation |
+| [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | build drive, plan the architecture, and deliver the Season Repository drivetrain framework | Published draft for robot validation |
+| [4 — Autonomous Motion](levels/04-autonomous-motion.md) | install and tune Pedro Pathing, then deliver two repeatable paths | Draft for robot/version validation |
+| [5 — Nonblocking Robot Operations](levels/05-nonblocking-robot-operations.md) | add an intake and operate it while driving | Draft for mechanism validation |
+| 6 — Nonblocking Autonomous | coordinate Pedro paths with observable intake actions | GitHub planning draft; not in student navigation |
+| 7 — Vision | convert a verified camera observation into a safe autonomous decision | Mentor planning only |
 
-Levels 2–5 contain complete lesson drafts. Their hardware-dependent claims and
-procedures still require the validation named on each level page.
+Levels 2–5 contain student-facing lesson drafts. Level 6 preserves the coordinated
+autonomous draft in GitHub for further validation. Level 7 contains only planning
+decisions. Hardware-dependent claims and procedures require the validation named
+on each level page before publication.
 
 ## How the levels build on one another
 
 1. You begin with ordinary Java logic.
 2. You connect Java logic to individual hardware devices.
-3. You combine devices into subsystems controlled during TeleOp.
-4. You use localization and Pedro Pathing to move autonomously.
-5. You coordinate drivetrain movement with mechanism actions.
+3. You build and explain robot- and field-relative drive, then move the verified
+   drivetrain into the team's Season Repository architecture.
+4. You install and tune Pedro Pathing and create two motion-only autonomous paths.
+5. You add and independently test an intake, then operate it while driving.
+6. You coordinate drivetrain movement with observable, cancellable intake actions.
+7. You add a verified vision observation and a conservative fallback decision.
 
 Level 1 intentionally leaves out the FTC SDK, physical hardware, and most Git
 workflow. That gives you a fast place to experiment while you learn the language.
@@ -236,9 +339,27 @@ workflow. That gives you a fast place to experiment while you learn the language
 |---|---|
 | Level 2 | complete Level 1 and the Level 2 computer setup |
 | Level 3 | initialize, command, stop, and explain each device you will use |
-| Level 4 | drive and operate mechanisms while explaining the robot code structure |
-| Level 5 | create, tune, and repeat a simple path using reliable localization |
-| Competition work | demonstrate safe behavior, recovery, review, and the team's deployment process |
+| Level 4 | deliver the reviewed Season Repository drivetrain framework and `v0.1` milestone |
+| Level 5 | create, tune, and repeat both a hand-built and Visualizer-authored path |
+| Level 6 | drive while operating the intake and stop both safely from every tested combination |
+| Level 7 | demonstrate safe nonblocking autonomous success, timeout, cancellation, and failure |
+| Competition work | validate the current vision goal and demonstrate the team's review and deployment process |
+
+## Season Repository milestones
+
+Beginning with Lesson 3.7, all implementation work happens in the team's Season
+Repository:
+
+| Milestone | Feature branch | Tag after coach-reviewed merge |
+|---|---|---|
+| Drivetrain framework | `feature/drive-subsystem` | `v0.1` |
+| Pedro Pathing | `feature/pedro-pathing` | `v0.2` |
+| Intake and integrated TeleOp | `feature/intake-subsystem` | `v0.3` |
+| Nonblocking autonomous | `feature/nonblocking-auto` | `v0.4` |
+| Vision | `feature/vision` | `v0.5` |
+
+See the [Season Repository Workflow](docs/season-repository-workflow.md) for the
+access gate, integration-branch models, PR evidence, and season-qualified tags.
 
 An AI tutor can help you ask questions and review evidence. It cannot demonstrate
 your understanding for you, replace hardware safety checks, or make final team
@@ -393,32 +514,80 @@ BEGIN SOURCE FILE: levels/03-robot-systems-and-teleop.md
 
 # Level 3 Learning Path — Robot Systems and TeleOp
 
-> **WORK IN PROGRESS — DO NOT ATTEMPT THESE LESSONS YET.** They have not been
-> validated on the team robot. Mentors must first verify the current configuration,
-> safe training limits, test procedure, and integration branch.
+> **Published draft for robot validation:** Mentors must verify the team's current
+> FTC SDK, robot configuration, Control Hub orientation, training-power limits,
+> safety procedure, Season Repository access, and integration branch before
+> students operate the robot independently.
 
-In Level 3, you will combine individually tested devices into a responsive robot.
-You will preserve a traceable path from driver input through subsystem behavior to
-the final hardware command.
+In Level 3, you will combine the devices tested in Level 2 into a responsive
+TeleOp robot. The first six lessons use short sections of a mecanum-drive video:
+watch one idea, pause, enter and explain the code, and test it before continuing.
+You will not watch the entire video and then try to recreate it from memory.
 
-## Level 3 Lessons
+The last two lessons move the verified drivetrain into the team's Season Repository.
+Students review the architecture, plan the smallest useful framework with a coach,
+implement a drivetrain subsystem, and deliver it through a reviewed pull request.
+The merged result becomes the `v0.1` season-code milestone.
 
-- [3.1: Map the robot and verify drive directions](../level-3/01-robot-contract-and-direction/README.md).
-- [3.2: Build reduced-power robot-centric mecanum drive](../level-3/02-robot-centric-mecanum-drive/README.md).
-- [3.3: Turn gamepad readings into documented driver intent](../level-3/03-driver-intent/README.md).
-- [3.4: Refactor one tested mechanism into a reusable subsystem](../level-3/04-first-subsystem/README.md).
-- [3.5: Apply operator controls, limits, and conflict priority](../level-3/05-mechanism-controls-and-limits/README.md).
-- [3.6: Complete the TeleOp integration challenge](../level-3/06-teleop-integration-challenge/README.md).
+## Video-guided learning rhythm
 
-Begin with robot-centric driving. Field-centric driving is an extension after the
-team can verify heading and explain the underlying drivetrain behavior.
+The drivetrain lessons use
+[How To Program Drivetrains: Mecanum Drive](https://www.youtube.com/watch?v=sFCO4du5IZk&list=PLRHdgFNRLyaPiZ5rvINwMmGMHEIL9usla&index=18)
+by Brogan Pratt:
+
+| Video section | Student work before continuing |
+|---|---|
+| 0:00–5:10 | Compare robot-relative and field-relative coordinates and record the robot contract. |
+| 5:10–10:45 | Build, configure, and direction-test a reusable four-motor class. |
+| 10:45–13:03 | Initialize the IMU and verify heading without driving. |
+| 13:03–19:31 | Add wheel mixing, pause for normalization, then test robot-relative drive. |
+| 19:31–23:03 | Transform the driver's field request and reuse robot-relative drive. |
+| 23:03–end | Build the thin driver-facing TeleOp and verify its controls. |
+
+The Java follows FIRST's `RobotTeleopMecanumFieldRelativeDrive` SDK sample, then
+separates hardware behavior into reusable classes so students can trace every
+input through the system.
+
+## Level 3 lessons
+
+- [3.1: Compare robot-relative and field-relative driving](../level-3/01-robot-and-field-relative/README.md)
+  and verify the robot contract before applying power.
+- [3.2: Build a reusable mecanum-drive class](../level-3/02-reusable-mecanum-drive/README.md)
+  and confirm all four wheel directions at reduced power.
+- [3.3: Initialize and verify the IMU](../level-3/03-imu-orientation-and-heading/README.md)
+  using the Control Hub's actual physical orientation.
+- [3.4: Build robot-relative mecanum drive](../level-3/04-robot-relative-mecanum-drive/README.md)
+  through wheel mixing, normalization, and staged hardware tests.
+- [3.5: Add field-relative drive](../level-3/05-field-relative-mecanum-drive/README.md)
+  as a coordinate transformation that reuses the tested drivetrain method.
+- [3.6: Assemble driver controls and TeleOp](../level-3/06-driver-controls-and-teleop/README.md)
+  with deadband, precision mode, yaw reset, and diagnostic mode.
+- [3.7: Plan the architecture and enter the Season Repository](../level-3/07-architecture-and-season-repository/README.md)
+  after verifying access, build, and the unchanged TeleOp baseline.
+- [3.8: Deliver the drivetrain framework](../level-3/08-drive-subsystem-delivery/README.md)
+  through a coach-reviewed pull request and the `v0.1` milestone.
+
+## Source examples
+
+- [FIRST FTC SDK: field-relative mecanum sample](https://github.com/FIRST-Tech-Challenge/FtcRobotController/blob/master/FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopMecanumFieldRelativeDrive.java)
+- [FIRST documentation: Universal IMU interface](https://ftc-docs.firstinspires.org/en/latest/programming_resources/imu/imu.html)
 
 ## Your next checkpoint
 
-You are ready for Level 4 when you can safely drive and operate a mechanism at the
-same time, trace commands through the architecture, explain why the outer loop must
-remain responsive, integrate through a partner's subsystem interface, and diagnose
-unexpected movement with isolated tests and telemetry.
+You are ready for Level 4 when you can:
+
+- explain robot-relative and field-relative commands;
+- verify motor direction and IMU orientation independently;
+- trace a drive request through coordinate transformation, wheel mixing,
+  normalization, and motor output;
+- explain why the outer OpMode loop must remain responsive;
+- trace the thin TeleOp through public drivetrain operations rather than private
+  hardware;
+- use telemetry to isolate gamepad, drivetrain, and heading problems;
+- pass the Season Repository's unchanged build and TeleOp baseline;
+- explain the approved drivetrain architecture and its ownership boundaries;
+- deliver reviewed changes through the team's feature-branch workflow; and
+- stop every powered subsystem through the Driver Station and code lifecycle.
 
 END SOURCE FILE: levels/03-robot-systems-and-teleop.md
 
@@ -432,58 +601,101 @@ BEGIN SOURCE FILE: levels/04-autonomous-motion.md
 > Pedro Pathing version and validate its installation, localizer, constants, power
 > limits, and test area. APIs and tuning guidance can change between versions.
 
-In Level 4, you will measure where the robot is, define where it should go, and use
-repeatable evidence to improve autonomous drivetrain motion.
+In Level 4, you will install a pinned Pedro Pathing version into the Season
+Repository, preserve the working TeleOp, make localization trustworthy, tune with
+evidence, and deliver two repeatable motion-only paths. The merged result becomes
+the `v0.2` season-code milestone.
 
 ## Level 4 Lessons
 
-- [4.1: Draw field coordinates and define measured poses](../level-4/01-field-coordinates-and-poses/README.md).
-- [4.2: Configure and measure localization](../level-4/02-localization-evidence/README.md).
-- [4.3: Follow one straight path with the correct lifecycle](../level-4/03-first-pedro-path/README.md).
-- [4.4: Separate path geometry from heading and build chains](../level-4/04-heading-curves-and-chains/README.md).
-- [4.5: Tune through controlled experiments](../level-4/05-tuning-with-evidence/README.md).
-- [4.6: Complete a start-to-target-to-park challenge](../level-4/06-autonomous-motion-challenge/README.md).
+- [4.1: Install Pedro Pathing Without Breaking TeleOp](../level-4/01-pedro-installation/README.md).
+- [4.2: Constants and Localization](../level-4/02-constants-and-localization/README.md).
+- [4.3: Tune Pedro Pathing](../level-4/03-tuning-tests/README.md).
+- [4.4: Build Your First Pedro Paths](../level-4/04-hand-built-path/README.md).
+- [4.5: Build a Path with the Pedro Visualizer](../level-4/05-visualizer-path/README.md).
+- [4.6: Merge Pedro Pathing into Main](../level-4/06-review-and-release/README.md).
 
 Mechanism coordination remains disabled in this level so path, localization, and
 tuning problems can be isolated.
 
 ## Your next checkpoint
 
-You are ready for Level 5 when you can draw the coordinate frame, place the robot
-repeatably, compare expected and observed poses, repeat a tuned path, explain the
-follower lifecycle, and distinguish geometry, localization, tuning, and sequencing
+You are ready for Level 5 when you can reproduce the installation from its pinned
+sources, draw the coordinate frame, place the robot repeatably, complete the
+required tuning tests, explain the follower lifecycle, repeat both paths, preserve
+TeleOp behavior, and distinguish geometry, localization, tuning, and sequencing
 problems.
 
 ## Current primary references
 
 - [Pedro Pathing introduction](https://pedropathing.com/docs/pathing)
 - [Installation](https://pedropathing.com/docs/pathing/installation)
+- [Choosing a dashboard](https://pedropathing.com/docs/pathing/dashboard)
+- [Constants](https://pedropathing.com/docs/pathing/constants)
 - [Coordinates](https://pedropathing.com/docs/pathing/reference/coordinates)
 - [Tuning](https://pedropathing.com/docs/pathing/tuning)
+- [Pedro Pathing Visualizer](https://visualizer.pedropathing.com/)
 
 END SOURCE FILE: levels/04-autonomous-motion.md
 
 ======================================================================
-BEGIN SOURCE FILE: levels/05-coordinated-autonomous.md
+BEGIN SOURCE FILE: levels/05-nonblocking-robot-operations.md
 ======================================================================
 
-# Level 5 Learning Path — Coordinated Autonomous Actions
+# Level 5 Learning Path — Nonblocking Robot Operations
 
-> **WORK IN PROGRESS — DO NOT ATTEMPT THESE LESSONS YET.** These integrated
-> procedures have not been validated on the team robot. Drivetrain paths and
-> mechanism operations must also pass their independent tests first.
+> **WORK IN PROGRESS — DO NOT ATTEMPT THESE LESSONS YET.** Mentors must validate
+> the intake hardware, power and direction, gamepad contract, isolated test OpMode,
+> combined TeleOp, and Stop behavior on the current robot.
 
-In Level 5, you will coordinate path following with mechanism work without
-freezing localization, safety checks, telemetry, or Stop handling.
+In Level 5, you will add the intake as a subsystem, verify it independently, and
+operate it while driving without freezing either behavior. Work happens in the
+Season Repository on `feature/intake-subsystem`; the merged result becomes `v0.3`.
 
-## Level 5 Lessons
+“Nonblocking” means each outer-loop pass performs a small amount of drivetrain and
+intake work and returns promptly. It does not mean adding Java threads or futures.
 
-- [5.1: Define observable action contracts](../level-5/01-action-contracts/README.md).
-- [5.2: Implement one nonblocking mechanism action](../level-5/02-nonblocking-mechanism-actions/README.md).
-- [5.3: Coordinate paths and actions with explicit states](../level-5/03-coordinate-with-states/README.md).
-- [5.4: Request actions from path callbacks](../level-5/04-path-callbacks/README.md).
-- [5.5: Pause, recover, time out, and cancel safely](../level-5/05-recovery-and-cancellation/README.md).
-- [5.6: Complete the coordinated autonomous challenge](../level-5/06-final-autonomous-challenge/README.md).
+## Level 5 lessons
+
+- [5.1: Plan the intake contract](../level-5/01-intake-contract/README.md).
+- [5.2: Implement the intake subsystem](../level-5/02-intake-subsystem/README.md).
+- [5.3: Build a standalone intake test OpMode](../level-5/03-intake-test-opmode/README.md).
+- [5.4: Drive and operate the intake together](../level-5/04-drive-and-intake/README.md).
+- [5.5: Prove responsiveness and safe shutdown](../level-5/05-responsiveness-and-safety/README.md).
+- [5.6: Review, merge, and mark the `v0.3` milestone](../level-5/06-review-and-release/README.md).
+
+## Your next checkpoint
+
+You are ready for Level 6 when you can run and diagnose the intake independently,
+drive while starting, stopping, and reversing it, explain why the loop remains
+responsive, trace both subsystems to their owned outputs, and stop the complete
+robot safely from every tested combination.
+
+END SOURCE FILE: levels/05-nonblocking-robot-operations.md
+
+======================================================================
+BEGIN SOURCE FILE: levels/06-nonblocking-autonomous.md
+======================================================================
+
+# Level 6 Learning Path — Nonblocking Autonomous
+
+> **WORK IN PROGRESS — NOT YET IN STUDENT NAVIGATION.** Mentors must validate the
+> action interfaces, Pedro APIs, timing evidence, fault injection, and complete
+> integrated behavior on the current robot before publishing these lessons.
+
+In Level 6, you will coordinate the tuned drivetrain with the verified intake
+without freezing localization, safety checks, telemetry, or Driver Station Stop.
+Work in `feature/nonblocking-auto` in the Season Repository. The merged result
+becomes the `v0.4` season-code milestone.
+
+## Level 6 lessons
+
+- [6.1: Define observable action contracts](../level-6/01-action-contracts/README.md).
+- [6.2: Implement one nonblocking mechanism action](../level-6/02-nonblocking-mechanism-actions/README.md).
+- [6.3: Coordinate Pedro paths and actions with explicit states](../level-6/03-coordinate-with-states/README.md).
+- [6.4: Request actions from path callbacks](../level-6/04-path-callbacks/README.md).
+- [6.5: Pause, recover, time out, and cancel safely](../level-6/05-recovery-and-cancellation/README.md).
+- [6.6: Complete, review, and release a nonblocking autonomous](../level-6/06-nonblocking-auto-release/README.md).
 
 ## Ask these questions about every action
 
@@ -493,14 +705,14 @@ freezing localization, safety checks, telemetry, or Stop handling.
 - What stops or cancels it?
 - What happens if it never completes?
 
-## Your final checkpoint
+## Your next checkpoint
 
-You have completed the pathway when you can demonstrate normal, delayed, failed,
-timed-out, and stopped behavior; show follower and mechanism updates occurring
-together; trace decisions to hardware; and defend every timeout and safety-priority
-choice with evidence.
+You are ready for vision work when you can demonstrate normal, delayed, failed,
+timed-out, cancelled, and stopped behavior; show follower and mechanism updates
+occurring together; trace decisions to hardware; and defend every timeout and
+safety-priority choice with evidence.
 
-END SOURCE FILE: levels/05-coordinated-autonomous.md
+END SOURCE FILE: levels/06-nonblocking-autonomous.md
 
 ======================================================================
 BEGIN SOURCE FILE: docs/student-workflow.md
@@ -510,6 +722,19 @@ BEGIN SOURCE FILE: docs/student-workflow.md
 
 Use this guide whenever you are unsure what to try next. A good programmer does
 not need to know every answer; a good programmer knows how to gather evidence.
+
+## Know which repository you are changing
+
+- Levels 1–3.6 use the course and hardware-lab repositories named in their setup
+  instructions.
+- Beginning with Lesson 3.7, read lessons here but make every robot-code change in
+  the team's Season Repository.
+- Before editing, say the repository name, current branch, pull-request target, and
+  expected milestone aloud or show them to a teammate.
+
+Follow the [Season Repository Workflow](season-repository-workflow.md). If you
+cannot access the repository or cannot build its target branch unchanged, stop and
+record the baseline problem before creating a feature branch.
 
 ## Before asking your AI tutor
 
@@ -1340,86 +1565,382 @@ END SOURCE FILE: docs/hardware-lab-contract.md
 BEGIN SOURCE FILE: docs/robot-code-architecture.md
 ======================================================================
 
-# Robot Code Architecture
+# Thin, Domain-Oriented Robot Architecture
 
-As your robot gains capabilities, its code needs a structure that remains easy to
-trace. You will grow this framework across Levels 2–5 instead of building a large
-design before you understand the robot.
+Use this architecture to keep the robot code easy to read, test, and reuse. The
+framework should describe what the robot can do without hiding how the FTC
+lifecycle works.
 
-## Target shape
+This page describes the course's general design rules. Beginning with Lesson 3.7,
+the Season Repository's `docs/architecture.md` records the team's concrete package
+names, hardware ownership, integration branch, decisions, and current limitations.
+Read both; do not copy generic examples over verified season code.
+
+![OpMode flows through Robot and its subsystems to FTC SDK hardware](images/thin-robot-architecture.png)
+
+A useful subsystem operation uses team vocabulary:
+
+```java
+intake.intake();
+arm.moveTo(ArmSubsystem.Goal.HIGH_SCORE);
+drive.driveFieldRelative(forward, right, rotate);
+```
+
+Avoid generic methods that merely rename an FTC SDK call:
+
+```java
+robot.setMotorPower("arm", 0.4);
+robot.setServoPosition("claw", 0.7);
+```
+
+## Responsibilities and proposed package layout
+
+| Layer | Package | Owns | Must not own |
+|---|---|---|---|
+| OpMode | `opmodes` | FTC lifecycle, gamepads, autonomous choices, telemetry | motor directions, limits, repeated mechanism calculations |
+| `Robot` | `robot` | subsystem construction, access, complete shutdown | gamepad bindings, mechanism algorithms |
+| Subsystem | `subsystems` | related devices, safe operations, state, sensor interpretation | gamepads, `waitForStart()`, Driver Station lifecycle |
+| Logic class | `logic` | calculations and decisions that can run without hardware | `HardwareMap`, motors, servos, FTC lifecycle |
+
+The matching project layout is:
 
 ```text
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/
 ├── opmodes/       TeleOp and autonomous entry points
-├── hardware/      configured device names and initialization
-├── subsystems/    drive, intake, arm, and other mechanisms
-├── autonomous/    poses, paths, and autonomous sequencing
-└── logic/         hardware-independent decisions and calculations
+├── robot/         Robot and verified hardware names
+├── subsystems/    drive, arm, intake, and other mechanisms
+└── logic/         hardware-independent calculations and decisions
 ```
 
-This is a direction, not a request to create empty packages. Add a package when
-your team has code that clearly belongs there.
+Create a package when the team has code that belongs there. Do not create empty
+packages for possible future mechanisms.
 
-## How the framework grows
+## First Season Repository slice
 
-### Level 1 — Pure logic
-
-Keep robot-like decisions in ordinary Java classes. This shows you that important
-logic can be tested without deploying to hardware.
-
-### Level 2 — Hardware boundary
-
-Introduce a small hardware class that owns configured names and device
-initialization. An OpMode reads inputs, calls understandable logic, applies outputs,
-and reports telemetry. Avoid hiding the FTC lifecycle from beginners.
-
-### Level 3 — Reusable subsystems
-
-Create a subsystem only when a mechanism has behavior used from more than one
-place. Each subsystem owns its devices and exposes actions in team vocabulary such
-as `intake()`, `stop()`, or `moveToScorePosition()`.
-
-Keep TeleOp focused on coordination:
+The first reviewed framework contains only the existing drivetrain behavior:
 
 ```text
-read gamepads → choose intent → call subsystems → update telemetry
+TeleOp -> Robot -> DrivetrainSubsystem -> drive motors
 ```
 
-The same subsystem behavior should be callable later from autonomous code.
-
-### Level 4 — Autonomous motion
-
-Add localization, named field poses, path definitions, and tuning constants without
-mixing mechanism logic into path construction. Keep season-specific coordinates
-easy to find and review.
-
-### Level 5 — Coordinated actions
-
-Add a small nonblocking action or state model so mechanisms and path following can
-progress together. The control loop must continue updating localization, the
-follower, mechanisms, stop conditions, and telemetry.
+The drivetrain subsystem owns motor initialization, directions, limits, coordinate
+conversion, drive commands, and stopping. The TeleOp owns gamepad interpretation
+and the FTC lifecycle. `Robot` assembles the current subsystems and provides one
+complete shutdown path. Add intake, vision, or autonomous coordination only when a
+later lesson introduces the requirement.
 
 ## Design rules
 
-- Keep OpModes thin enough to read as a sequence of team intentions.
-- Keep hardware configuration names in one obvious place.
-- Separate calculations and decisions from FTC hardware APIs when practical.
-- Use the same subsystem operations from TeleOp and autonomous code.
-- Prefer explicit states and small methods over timing-dependent chains of sleeps.
-- Make stop behavior and safety precedence visible.
-- Add an abstraction only when it removes current duplication or clarifies a real
-  boundary.
-- Record important tradeoffs in a short decision note rather than relying on memory
-  or AI-generated authority.
+### 1. Give every output one owner
 
-## Architecture milestone
+Exactly one subsystem owns each motor and servo. Only that subsystem sends
+commands to the device. This prevents two parts of the program from fighting over
+the same output.
 
-At the end of Level 3, trace one behavior from a gamepad button through the OpMode
-and subsystem to the hardware command. At the end of Level 5, repeat the trace from
-an autonomous condition. If you cannot explain the path, simplify or document the
-framework before adding more behavior.
+### 2. Keep hardware private
+
+Hardware fields are `private`. OpModes use public subsystem operations and query
+methods; they do not retrieve owned devices with `hardwareMap.get(...)` or ask a
+subsystem for its motor object.
+
+Keep Driver Station configuration names in one obvious class. Verify every name
+against the active configuration and the physical wiring contract.
+
+### 3. Put safety at the lowest useful layer
+
+Power limits, travel limits, incompatible states, sensor polarity, and safe
+defaults belong in the subsystem that owns the hardware. An OpMode may choose a
+lower power, but it cannot bypass subsystem safety.
+
+Initialization leaves the mechanism safe. `stop()` immediately commands a safe
+output and may be called more than once.
+
+### 4. Reuse domain operations
+
+The same operation should work from TeleOp and autonomous code. A subsystem must
+not care whether a gamepad button or an autonomous decision called it.
+
+## Example Architecture
+
+Below is a top down example in the same direction that robot behavior runs: OpMode, `Robot`,
+subsystem, hardware configuration.
+
+### 1. The OpMode
+
+The OpMode owns the FTC lifecycle and decides what the controls mean. Its main
+loop should read like a short list of robot intentions.
+
+```java
+package org.firstinspires.ftc.teamcode.opmodes;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.robot.Robot;
+
+@TeleOp(name = "Intake Test", group = "Test")
+public final class IntakeTest extends OpMode {
+    private Robot robot;
+
+    @Override
+    public void init() {
+        robot = new Robot(hardwareMap);
+        telemetry.addData("Status", "Initialized and stopped");
+        telemetry.update();
+    }
+
+    @Override
+    public void loop() {
+        if (gamepad2.right_bumper && !gamepad2.left_bumper) {
+            robot.getIntake().intake();
+        } else if (gamepad2.left_bumper && !gamepad2.right_bumper) {
+            robot.getIntake().eject();
+        } else {
+            robot.getIntake().stop();
+        }
+
+        telemetry.addData("Intake state", robot.getIntake().getState());
+        telemetry.addData("Intake power", "%.2f",
+                robot.getIntake().getAppliedPower());
+        telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+        if (robot != null) {
+            robot.stop();
+        }
+    }
+}
+```
+
+The OpMode knows which buttons mean intake and eject. It does not know the motor
+name, direction, or safe power limit.
+
+### 2. The `Robot` class assembles the subsystems
+
+`Robot` creates the complete robot and provides one place to stop every powered
+subsystem.
+
+```java
+package org.firstinspires.ftc.teamcode.robot;
+
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
+
+public final class Robot {
+    private final IntakeSubsystem intake;
+
+    public Robot(HardwareMap hardwareMap) {
+        intake = new IntakeSubsystem(hardwareMap);
+    }
+
+    public IntakeSubsystem getIntake() {
+        return intake;
+    }
+
+    public void stop() {
+        intake.stop();
+    }
+}
+```
+
+Add another subsystem only after it works independently. Keep construction and
+shutdown explicit so another programmer can trace them easily.
+
+### 3. Behavior and Limits belong in the Subsystem
+
+The intake owns its motor. Its public methods describe mechanism behavior rather
+than exposing lower level functions like motor power to the OpMode.
+
+```java
+package org.firstinspires.ftc.teamcode.subsystems;
+
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.Range;
+
+import org.firstinspires.ftc.teamcode.robot.RobotHardwareNames;
+
+public final class IntakeSubsystem {
+    public enum State {
+        STOPPED,
+        INTAKING,
+        EJECTING
+    }
+
+    private static final double INTAKE_POWER = 0.25;
+    private static final double EJECT_POWER = -0.20;
+    private static final double MAX_POWER = 0.25;
+
+    private final DcMotorEx motor;
+    private State state = State.STOPPED;
+    private double appliedPower;
+
+    public IntakeSubsystem(HardwareMap hardwareMap) {
+        motor = hardwareMap.get(
+                DcMotorEx.class,
+                RobotHardwareNames.INTAKE_MOTOR);
+
+        motor.setDirection(DcMotor.Direction.FORWARD);
+        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        stop();
+    }
+
+    public void intake() {
+        apply(State.INTAKING, INTAKE_POWER);
+    }
+
+    public void eject() {
+        apply(State.EJECTING, EJECT_POWER);
+    }
+
+    public void stop() {
+        apply(State.STOPPED, 0.0);
+    }
+
+    public State getState() {
+        return state;
+    }
+
+    public double getAppliedPower() {
+        return appliedPower;
+    }
+
+    private void apply(State newState, double desiredPower) {
+        appliedPower = Range.clip(desiredPower, -MAX_POWER, MAX_POWER);
+        state = appliedPower == 0.0 ? State.STOPPED : newState;
+        motor.setPower(appliedPower);
+    }
+}
+```
+
+If the real intake later gains a sensor or interlock, enforce it inside `apply()`.
+The OpMode continues calling the same `intake()`, `eject()`, and `stop()` methods.
+
+### 4. Keep the Hardware Configuration in one place
+
+Configuration names are easy to locate and compare with the Driver Station.
+
+```java
+package org.firstinspires.ftc.teamcode.robot;
+
+public final class RobotHardwareNames {
+        public static final String INTAKE_MOTOR = "VERIFY_intake_motor";
+
+    private RobotHardwareNames() {
+        // Constants only; do not instantiate this class.
+    }
+}
+```
+
+Keep directions, gear ratios, and limits near the subsystem behavior that uses
+them. Move those values into a separate robot configuration only when the team
+actually supports more than one physical robot.
 
 END SOURCE FILE: docs/robot-code-architecture.md
+
+======================================================================
+BEGIN SOURCE FILE: docs/season-repository-workflow.md
+======================================================================
+
+# Season Repository Workflow
+
+Beginning with Lesson 3.7, the course repository provides instructions while the
+team's Season Repository contains the robot code students change and deploy.
+
+## Choose one integration model
+
+The coach names the target before students create branches:
+
+| Repository model | Pull-request target | Milestone tags |
+|---|---|---|
+| One repository dedicated to the current season | `main` | `v0.1`, `v0.2`, ... |
+| One long-lived repository containing several seasons | `season/YYYY-YYYY` | `YYYY-YYYY-v0.1`, `YYYY-YYYY-v0.2`, ... |
+
+Do not use `master`, `main`, and “season branch” interchangeably. The pull-request
+target is the protected branch explicitly named by the coach.
+
+## Student access gate
+
+Before Lesson 3.7, every student must be able to:
+
+1. accept the GitHub repository or organization invitation;
+2. open the Season Repository on GitHub;
+3. clone it and identify its `origin` remote;
+4. check out and pull the reviewed integration branch;
+5. build the unchanged project; and
+6. run the existing TeleOp with an approved test procedure.
+
+Record baseline failures before creating a feature branch. A new lesson must not
+be blamed for a failure that already existed on the target branch.
+
+## Feature and review flow
+
+Each milestone uses a short-lived branch created from the latest integration
+branch:
+
+```text
+integration branch
+  -> feature/<milestone-name>
+       -> focused commits
+       -> push
+       -> pull request
+       -> coach review
+       -> coach merge
+       -> integration verification
+       -> annotated milestone tag
+```
+
+The planned branches are:
+
+| Milestone | Feature branch | Expected tag |
+|---|---|---|
+| Drivetrain framework | `feature/drive-subsystem` | `v0.1` |
+| Pedro Pathing | `feature/pedro-pathing` | `v0.2` |
+| Intake and integrated TeleOp | `feature/intake-subsystem` | `v0.3` |
+| Nonblocking autonomous | `feature/nonblocking-auto` | `v0.4` |
+| Vision | `feature/vision` | `v0.5` |
+
+Use season-qualified tags when the repository contains more than one season.
+
+## Pull-request evidence
+
+Every student pull request includes:
+
+- requirement and architecture links;
+- exact base and compare branches;
+- build result;
+- hardware, firmware, dependency, and configuration versions that matter;
+- expected and observed behavior;
+- Stop, timeout, or safe-failure evidence appropriate to the change;
+- known limitations; and
+- confirmation that no credential, generated build output, or unrelated change is
+  included.
+
+Students update the same pull request when review finds a problem. They do not open
+a replacement pull request for each correction and do not merge their own work.
+
+## Coach repository controls
+
+Before student access, the coach should:
+
+- protect the integration branch from direct pushes and force pushes;
+- require at least one accountable review;
+- require the available build checks;
+- keep repository and tag permissions appropriate for student accounts;
+- add a pull-request template for the evidence above;
+- record the supported FTC SDK, Pedro Pathing, dashboard, and hardware versions;
+  and
+- keep `docs/architecture.md` current with the actual robot contract.
+
+The coach creates the milestone tag only after the merged integration commit passes
+the relevant regression and hardware checks.
+
+END SOURCE FILE: docs/season-repository-workflow.md
 
 ======================================================================
 BEGIN SOURCE FILE: claude-project/EXTERNAL_RESOURCES.md
@@ -1482,8 +2003,9 @@ Primary documentation:
 - [Path callbacks](https://pedropathing.com/docs/pathing/reference/callbacks)
 
 Pedro requires Android Studio, an omnidirectional drivetrain, localization, and
-robot-specific tuning. Levels 4 and 5 remain drafts until a mentor pins the Pedro
-version and validates the procedures on the current robot. Never infer that a
+robot-specific tuning. Levels 4 and 6 use Pedro and remain work in progress until a
+mentor pins its version and validates the procedures on the current robot. Level 5
+covers nonblocking intake and TeleOp and also requires robot validation. Never infer that a
 current website example matches the team's installed version without checking.
 
 ## Brogan Pratt video supplements
@@ -5895,712 +6417,2769 @@ Level 3.
 END SOURCE FILE: level-2/08-reusable-hardware-code/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-3/01-robot-contract-and-direction/README.md
+BEGIN SOURCE FILE: level-3/01-robot-and-field-relative/README.md
 ======================================================================
 
-# 3.1: Map the Robot Before Moving It
+# 3.1: Robot-Relative and Field-Relative Driving
 
-You will turn the team's wiring and Driver Station configuration into a reviewed
-software contract, then verify one drivetrain motor at a time at low power.
+A mecanum robot can move forward, sideways, and rotate at the same time. Before
+writing the equations, you need to decide what **forward** means.
+
+In robot-relative driving, forward follows the front of the robot. In
+field-relative driving, forward stays fixed on the field even after the robot
+turns. This lesson uses the opening of Brogan Pratt's mecanum-drive video to make
+that distinction visible before Java is involved.
 
 ## Your mission
 
 | | |
 |---|---|
-| **Time** | 90–120 minutes |
-| **FTC focus** | configuration contract, motor identity, direction, safe stop |
-| **Git focus** | one documentation commit and one verified code commit |
-| **AI tutor** | find inconsistencies without inventing hardware facts |
+| **Time** | 45–60 minutes |
+| **FTC focus** | coordinate frames, driver intent, drivetrain safety contract |
+| **Git focus** | document the robot contract before changing code |
+| **AI tutor** | check predictions without inventing robot configuration facts |
 
 ## Your goal
 
-You can identify every drive motor from robot corner to Java field, explain every
-direction choice, and stop all four motors from one method.
+By the end of this lesson, you can:
+
+- explain the difference between robot-relative and field-relative commands;
+- predict how the same joystick command changes after the robot turns;
+- identify the front, left, and right sides of the team's robot;
+- record the four drivetrain configuration names; and
+- describe the checks required before drive motors receive power.
 
 ## Get ready
 
-Work in the team's robot repository from its reviewed integration branch. Create
-`feature/<your-name>/drive-contract`. A mentor must approve the test area, wheel
-support, maximum test power, configuration names, and emergency-stop procedure.
+Update your personal branch and create:
 
-Create or update a robot hardware contract with one row per drive motor:
+```text
+feature/<your-name>/level-3-mecanum
+```
 
-| Robot corner | Hub and port | Driver Station name | Java field | Direction | Verified? |
-|---|---|---|---|---|---|
-| Front left | | | | | |
-| Front right | | | | | |
-| Back left | | | | | |
-| Back right | | | | | |
+Do not power the drivetrain in this lesson. Put the robot on a stable cart or
+stand, turn it off, and confirm that a mentor has approved the Level 3 test area.
 
-Do not copy names from this lesson. Read them from the active configuration and
-trace the wires on the physical robot.
+Record the real robot contract. Do not copy names or directions from the video:
 
-## Predict, build, verify
-
-1. Draw the robot from above and mark its front.
-2. Predict which wheel will turn and which way for a small positive command.
-3. In the team's drivetrain hardware class, map the four names from the contract,
-   set explicit zero-power behavior, and command zero during initialization.
-4. Add `stop()` so every drive motor receives zero power.
-5. Create a temporary test OpMode that can select only one motor at a time and
-   limits power to the mentor-approved value.
-
-Before every run, raise or otherwise secure the wheels, clear the robot, keep Stop
-available, and announce the selected motor. Never correct an unexpected direction
-by changing several motors at once.
-
-| Test | Evidence |
+| Item | Team value |
 |---|---|
-| INIT | All four power commands are zero. |
-| Select each corner | Only the named physical wheel moves. |
-| Request positive power | Observed direction matches the drawing or the contract is corrected. |
-| Driver Station Stop | Every wheel stops. |
+| Front of robot | |
+| Driver's field-facing direction at start | |
+| Front-left motor configuration name | |
+| Front-right motor configuration name | |
+| Back-left motor configuration name | |
+| Back-right motor configuration name | |
+| Approved training-power limit | |
+| Emergency-stop procedure | |
+
+The Java strings used later must match the Driver Station configuration exactly.
+
+## Watch, pause, and predict
+
+Open [How To Program Drivetrains: Mecanum Drive](https://www.youtube.com/watch?v=sFCO4du5IZk&list=PLRHdgFNRLyaPiZ5rvINwMmGMHEIL9usla&index=18).
+
+### Watch 0:00–1:03 — What you will build
+
+Pause when the **Robot vs Field Orientation** chapter begins.
+
+The completed system will have three layers:
+
+```text
+gamepad request
+→ robot- or field-relative conversion
+→ four motor powers
+```
+
+Point to the layer that will eventually need the IMU. Do not continue until you
+can explain why the other two layers can work without it.
+
+### Watch 1:03–5:10 — Two meanings of forward
+
+Pause when **Mecanum Drive Class** begins.
+
+Place a paper arrow or unpowered robot in front of you. Mark the robot's front.
+For each row, predict its motion before physically rotating the arrow:
+
+| Robot heading | Command | Robot-relative result | Field-relative result |
+|---|---|---|---|
+| Facing away from driver | stick forward | | |
+| Turned 90° clockwise | stick forward | | |
+| Facing the driver | stick forward | | |
+| Turned 90° clockwise | stick right | | |
+
+Robot-relative commands rotate with the robot. Field-relative commands remain
+attached to the field and driver.
+
+![Robot-relative and field-relative coordinate frames](../../docs/images/level-3/robot-relative-vs-field-relative.svg)
+
+## Name the command values
+
+The drive methods will use these names throughout Level 3:
+
+| Value | Positive meaning |
+|---|---|
+| `forward` | move toward field/robot forward |
+| `right` | strafe right |
+| `rotate` | turn counterclockwise |
+
+FTC gamepad Y values are negative when the left stick is pushed forward, so the
+OpMode will deliberately invert that one input:
+
+```java
+double forward = -gamepad1.left_stick_y;
+double right = gamepad1.left_stick_x;
+double rotate = gamepad1.right_stick_x;
+```
+
+This is a coordinate conversion, not an arbitrary negative sign.
+
+## Decide the teaching order
+
+We will implement robot-relative drive first. It proves the motor mapping,
+direction, mecanum mixing, and normalization without depending on heading.
+Field-relative drive will then rotate the driver's request and reuse that tested
+method.
+
+```text
+robot-relative:
+driver request → wheel mixing → motor power
+
+field-relative:
+driver request → subtract robot heading → robot-relative method → motor power
+```
+
+If field-relative driving later behaves incorrectly, this separation lets you
+test the drivetrain and IMU independently.
+
+## Git checkpoint — Record the contract
+
+Add the completed robot-contract table to the location chosen by your team.
+Commit only that documentation:
+
+```text
+Document Level 3 robot drive contract
+```
+
+Do not commit guessed values. Mark an unknown value as **needs mentor
+verification**.
 
 ## Ask your AI tutor
 
-> Review my hardware contract and drivetrain initialization without editing.
-> Cross-check each configuration name, field, direction, safe initial command,
-> and stop command. Mark physical facts as needing human verification.
+> Quiz me with four robot-heading and joystick-direction scenarios. Let me
+> predict both robot-relative and field-relative motion before explaining each
+> answer. Do not write drivetrain code yet.
 
 ## Check your work
 
-Commit the contract separately from code. Your pull request must include the
-four one-motor results and the Stop result. You are finished when another person
-can trace every row from wheel to code without guessing.
+- [ ] I can point to the physical front of the robot.
+- [ ] The four motor names came from the active Driver Station configuration.
+- [ ] The training-power limit and stop procedure were mentor approved.
+- [ ] I can explain why robot-relative drive is implemented first.
+- [ ] I can explain why field-relative drive needs a heading measurement.
 
-Continue to [3.2](../02-robot-centric-mecanum-drive/README.md).
+Continue to [3.2](../02-reusable-mecanum-drive/README.md) to create the reusable
+drivetrain class.
 
 ## Reflect
 
-Which observation distinguishes a wrong configuration name from a wrong direction?
+Which robot heading makes robot-relative and field-relative controls feel most
+different to the driver?
 
-END SOURCE FILE: level-3/01-robot-contract-and-direction/README.md
+END SOURCE FILE: level-3/01-robot-and-field-relative/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-3/02-robot-centric-mecanum-drive/README.md
+BEGIN SOURCE FILE: level-3/02-reusable-mecanum-drive/README.md
 ======================================================================
 
-# 3.2: Robot-Centric Mecanum Drive
+# 3.2: Build a Reusable Mecanum Drive
 
-You will translate forward, strafe, and turn intent into four wheel commands,
-normalize the result, and drive at reduced power.
+Level 2 moved repeated hardware setup out of an OpMode. You will use the same
+pattern for four drivetrain motors: the OpMode will decide what the driver wants,
+while `MecanumDrive` will own motor names, directions, modes, and power output.
+
+## Your mission
+
+| | |
+|---|---|
+| **Time** | 75–90 minutes |
+| **FTC focus** | four-motor mapping, direction, braking, encoder run mode |
+| **Git focus** | commit configuration separately from drive mathematics |
+| **AI tutor** | compare code with the robot contract and SDK sample |
+
+## Your goal
+
+By the end of this lesson, you can:
+
+- map four drive motors in one reusable class;
+- explain why one side of a typical drivetrain is reversed;
+- select `RUN_USING_ENCODER` when encoder wires are connected;
+- start and stop every drive motor safely; and
+- verify individual wheel identity before adding mecanum equations.
+
+## Get ready
+
+Confirm the robot contract from 3.1. Raise the drive wheels clear of the floor,
+secure the robot, keep hands and cables away from the wheels, and identify who
+will press Driver Station **Stop**.
+
+Create:
+
+```text
+org.firstinspires.ftc.teamcode.level3.subsystems.MecanumDrive
+```
+
+## Watch from 5:10 — Create and map the class
+
+Resume the [mecanum-drive video at 5:10](https://www.youtube.com/watch?v=sFCO4du5IZk&t=310s).
+Pause after all four motors have been retrieved from `hardwareMap`.
+
+Enter the class, replacing the four configuration-name values with the verified
+names from your robot contract:
+
+```java
+package org.firstinspires.ftc.teamcode.level3.subsystems;
+
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+public final class MecanumDrive {
+    private static final String FRONT_LEFT_NAME = "front_left_drive";
+    private static final String FRONT_RIGHT_NAME = "front_right_drive";
+    private static final String BACK_LEFT_NAME = "back_left_drive";
+    private static final String BACK_RIGHT_NAME = "back_right_drive";
+
+    private DcMotor frontLeftDrive;
+    private DcMotor frontRightDrive;
+    private DcMotor backLeftDrive;
+    private DcMotor backRightDrive;
+
+    public void initialize(HardwareMap hardwareMap) {
+        frontLeftDrive =
+                hardwareMap.get(DcMotor.class, FRONT_LEFT_NAME);
+        frontRightDrive =
+                hardwareMap.get(DcMotor.class, FRONT_RIGHT_NAME);
+        backLeftDrive =
+                hardwareMap.get(DcMotor.class, BACK_LEFT_NAME);
+        backRightDrive =
+                hardwareMap.get(DcMotor.class, BACK_RIGHT_NAME);
+    }
+}
+```
+
+Build now. A successful build proves the package, imports, names, and syntax are
+valid Java. It does not prove that the configuration names exist on the robot;
+that happens when you press INIT.
+
+## Resume through 10:45 — Direction and run mode
+
+Resume the video and pause when **IMU Initialization** begins.
+
+Add this configuration immediately after the four `hardwareMap.get(...)` calls:
+
+```java
+frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
+backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+
+frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+frontLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+stop();
+```
+
+The video and FIRST SDK sample use `RUN_USING_ENCODER` so the motor controller
+uses encoder feedback while applying requested power. Keep it only when all four
+encoder cables are connected and verified. If the team's drivetrain intentionally
+has no encoder feedback, document that decision and use `RUN_WITHOUT_ENCODER` for
+all four motors.
+
+The direction values shown are common, not universal. If the physical direction
+test fails, correct these values to match the robot. Do not hide a bad direction
+by changing the mecanum equations later.
+
+## Add controlled test and stop operations
+
+Add these methods below `initialize(...)`:
+
+```java
+public void setTestPowers(
+        double frontLeft,
+        double frontRight,
+        double backLeft,
+        double backRight) {
+    frontLeftDrive.setPower(frontLeft);
+    frontRightDrive.setPower(frontRight);
+    backLeftDrive.setPower(backLeft);
+    backRightDrive.setPower(backRight);
+}
+
+public void stop() {
+    if (frontLeftDrive != null) {
+        frontLeftDrive.setPower(0.0);
+        frontRightDrive.setPower(0.0);
+        backLeftDrive.setPower(0.0);
+        backRightDrive.setPower(0.0);
+    }
+}
+```
+
+`setTestPowers(...)` exists for the raised-wheel verification. Later drive
+methods will calculate these four values for you. `stop()` gives every OpMode one
+clear way to command all drivetrain outputs to zero.
+
+## Create the direction-test OpMode
+
+Create `MecanumDirectionTestOpMode.java` in the `level3` package:
+
+```java
+package org.firstinspires.ftc.teamcode.level3;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.level3.subsystems.MecanumDrive;
+
+@TeleOp(name = "L3 Mecanum Direction Test", group = "Level 3")
+public final class MecanumDirectionTestOpMode extends LinearOpMode {
+    private static final double TEST_POWER = 0.15;
+
+    @Override
+    public void runOpMode() {
+        MecanumDrive drive = new MecanumDrive();
+        drive.initialize(hardwareMap);
+
+        telemetry.addData("Status", "Ready; wheels must be raised");
+        telemetry.update();
+        waitForStart();
+
+        if (!opModeIsActive()) {
+            drive.stop();
+            return;
+        }
+
+        drive.setTestPowers(
+                TEST_POWER,
+                TEST_POWER,
+                TEST_POWER,
+                TEST_POWER);
+
+        while (opModeIsActive()) {
+            telemetry.addData("Expected", "All wheels drive robot forward");
+            telemetry.update();
+        }
+
+        drive.stop();
+    }
+}
+```
+
+This deliberately uses only 15% power. Driver Station Stop ends the loop and
+calls `drive.stop()`.
+
+## Test — Motor identity and direction
+
+With wheels raised:
+
+| Test | Verify |
+|---|---|
+| Press **INIT**. | All four configured motors are found; no wheel moves. |
+| Press **PLAY**. | All four wheels indicate forward robot motion. |
+| Press **Stop**. | Every wheel stops immediately. |
+| Disconnect one configured motor in software only during a mentor-led test. | INIT reports the configuration error instead of silently selecting another motor. |
+
+If a wheel is wrong, check the contract, wiring, configuration name, motor
+placement, and direction setting—in that order.
+
+## Git checkpoint — Reusable drivetrain hardware
+
+Commit the class and direction-test OpMode:
+
+```text
+Add verified mecanum drive hardware class
+```
+
+## Ask your AI tutor
+
+> Compare my MecanumDrive initialization with my robot-contract table and the
+> FIRST SDK sample. Identify mismatched names, inconsistent run modes, missing
+> stop paths, or direction assumptions. Do not change the wheel equations because
+> I have not added them yet.
+
+## Check your work
+
+- [ ] INIT maps all four verified configuration names.
+- [ ] INIT leaves all motors at zero power.
+- [ ] All four wheels indicate forward motion during the raised-wheel test.
+- [ ] Stop commands all four motors to zero.
+- [ ] The selected run mode matches the encoder wiring.
+
+Continue to [3.3](../03-imu-orientation-and-heading/README.md) to initialize the
+heading sensor.
+
+## Reflect
+
+Why should a direction problem be corrected in hardware configuration rather
+than compensated for inside the mecanum formula?
+
+END SOURCE FILE: level-3/02-reusable-mecanum-drive/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-3/03-imu-orientation-and-heading/README.md
+======================================================================
+
+# 3.3: Initialize and Verify the IMU
+
+Field-relative drive needs to know how the robot is turned on the field. The
+Control Hub's IMU can supply that heading only after the software knows how the
+hub is physically mounted.
+
+This lesson initializes the IMU and tests heading separately. The drivetrain
+will remain stopped.
+
+## Your mission
+
+| | |
+|---|---|
+| **Time** | 60–75 minutes |
+| **FTC focus** | Control Hub orientation, yaw, radians, heading reset |
+| **Git focus** | isolate sensor initialization from drive behavior |
+| **AI tutor** | verify coordinate assumptions without guessing hub mounting |
+
+## Your goal
+
+By the end of this lesson, you can:
+
+- identify the Control Hub logo and USB directions on the physical robot;
+- initialize `RevHubOrientationOnRobot` with verified values;
+- read yaw in degrees and radians;
+- establish the field-forward heading with `resetYaw()`; and
+- detect an incorrect orientation before enabling field-relative drive.
+
+## Get ready
+
+Keep the drive wheels raised or remove the robot battery from the drivetrain test
+area. Find the Control Hub on the actual robot and complete:
+
+| Physical fact | Verified value |
+|---|---|
+| Direction the REV logo faces | |
+| Direction the USB ports face | |
+| Robot direction used as field forward at start | |
+| Driver control used to reset heading | Cross (✕), unless team contract says otherwise |
+
+Do not infer these values from a photograph or from the video.
+
+## Watch 10:45–13:03 — IMU initialization
+
+Resume the [video at 10:45](https://www.youtube.com/watch?v=sFCO4du5IZk&t=645s).
+Pause when **Robot Orientated Drive Method** begins.
+
+The video uses logo **UP** and USB **FORWARD** as an example. Those values are
+correct only if they describe your Control Hub's physical mounting.
+
+## Add the IMU to `MecanumDrive`
+
+Add these imports:
+
+```java
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+```
+
+Add this field:
+
+```java
+private IMU imu;
+```
+
+At the end of `initialize(HardwareMap hardwareMap)`, after `stop()`, add the
+verified mounting values:
+
+```java
+imu = hardwareMap.get(IMU.class, "imu");
+
+RevHubOrientationOnRobot.LogoFacingDirection logoDirection =
+        RevHubOrientationOnRobot.LogoFacingDirection.UP;
+RevHubOrientationOnRobot.UsbFacingDirection usbDirection =
+        RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
+
+RevHubOrientationOnRobot orientationOnRobot =
+        new RevHubOrientationOnRobot(logoDirection, usbDirection);
+imu.initialize(new IMU.Parameters(orientationOnRobot));
+```
+
+Replace `UP` and `FORWARD` when your table contains different verified values.
+The `"imu"` configuration name is the standard Control Hub IMU name; confirm it
+in the active configuration.
+
+## Add heading operations
+
+Add these methods to `MecanumDrive`:
+
+```java
+public double getHeadingRadians() {
+    return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+}
+
+public double getHeadingDegrees() {
+    return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+}
+
+public void resetHeading() {
+    imu.resetYaw();
+}
+```
+
+The field-relative calculation will use radians because Java's trigonometric
+methods use radians. Degrees remain useful for readable telemetry.
+
+`resetYaw()` does not rotate the robot. It declares the robot's current direction
+to be zero, so point the robot toward the team's field-forward direction first.
+
+## Create a heading-test OpMode
+
+Create `HeadingTestOpMode.java`:
+
+```java
+package org.firstinspires.ftc.teamcode.level3;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.level3.subsystems.MecanumDrive;
+
+@TeleOp(name = "L3 Heading Test", group = "Level 3")
+public final class HeadingTestOpMode extends LinearOpMode {
+    @Override
+    public void runOpMode() {
+        MecanumDrive drive = new MecanumDrive();
+        drive.initialize(hardwareMap);
+
+        telemetry.addData("Status", "Point robot field-forward");
+        telemetry.addData("Heading degrees", "%.1f", drive.getHeadingDegrees());
+        telemetry.update();
+        waitForStart();
+
+        while (opModeIsActive()) {
+            if (gamepad1.crossWasPressed()) {
+                drive.resetHeading();
+            }
+
+            telemetry.addData("Cross (X)", "Reset heading");
+            telemetry.addData("Heading degrees", "%.1f", drive.getHeadingDegrees());
+            telemetry.addData("Heading radians", "%.3f", drive.getHeadingRadians());
+            telemetry.update();
+        }
+
+        drive.stop();
+    }
+}
+```
+
+## Test — Heading evidence
+
+Do not command motor power during these tests:
+
+| Action | Expected evidence |
+|---|---|
+| Point robot field-forward and press **Cross (✕)**. | Heading becomes approximately 0°. |
+| Turn robot counterclockwise about 90°. | Heading changes smoothly by approximately 90° with the expected sign. |
+| Turn robot clockwise about 180°. | Heading changes smoothly in the opposite direction. |
+| Tilt the robot slightly without changing its field direction. | Yaw remains a meaningful heading rather than swapping axes. |
+| Restart the OpMode. | Heading behavior remains consistent with the documented reset procedure. |
+
+Small measurement error is normal. A reversed axis, discontinuous value, or yaw
+that changes mainly when the robot tips indicates an orientation problem that
+must be fixed before 3.5.
+
+## Git checkpoint — Verified heading
+
+Commit the IMU initialization and test separately from drivetrain mathematics:
+
+```text
+Add verified drivetrain heading
+```
+
+## Ask your AI tutor
+
+> Review my IMU initialization and heading-test results. Ask me for the physical
+> logo and USB directions before judging the constants. Explain any sign or axis
+> mismatch, but do not add field-relative drive code yet.
+
+## Check your work
+
+- [ ] The logo and USB directions were inspected on the physical robot.
+- [ ] INIT succeeds without moving a wheel.
+- [ ] Cross (✕) resets the field-forward direction to approximately zero.
+- [ ] Turning the robot changes yaw smoothly and predictably.
+- [ ] I know why the calculation will use radians but telemetry uses degrees.
+
+Continue to [3.4](../04-robot-relative-mecanum-drive/README.md) to calculate and
+test the four wheel powers.
+
+## Reflect
+
+What observable symptom would tell you that the hub orientation is wrong even
+though the Java code compiles?
+
+END SOURCE FILE: level-3/03-imu-orientation-and-heading/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-3/04-robot-relative-mecanum-drive/README.md
+======================================================================
+
+# 3.4: Robot-Relative Mecanum Drive
+
+The gamepad supplies three requests: forward, right, and rotation. A mecanum
+drivetrain needs four motor powers. In this lesson you will build that conversion
+in visible stages and test it before heading is involved.
 
 ## Your mission
 
 | | |
 |---|---|
 | **Time** | 90–120 minutes |
-| **FTC focus** | mecanum mixing, normalization, robot-centric control |
-| **Git focus** | calculation and hardware integration as separate commits |
-| **AI tutor** | test the math and signs, not write the complete OpMode |
+| **FTC focus** | mecanum wheel mixing, normalization, proportional power |
+| **Git focus** | separate calculation and hardware-test commits |
+| **AI tutor** | trace signs and boundary cases instead of replacing the method |
 
-## Predict the wheel commands
+## Your goal
 
-Use the team's verified wheel order. For the common convention below, first
-calculate raw commands:
+By the end of this lesson, you can:
+
+- explain the contribution of forward, right, and rotation to each wheel;
+- calculate raw wheel powers for a simple command;
+- normalize values without changing their proportions;
+- enforce a mentor-approved training-speed limit; and
+- drive the robot relative to its own front.
+
+## Get ready
+
+Keep the wheels raised for the calculation checks. Confirm that the direction
+test from 3.2 and heading test from 3.3 both pass.
+
+Open `MecanumDrive.java` and add this constant near the hardware-name constants:
 
 ```java
-double frontLeft = forward + strafe + turn;
-double frontRight = forward - strafe - turn;
-double backLeft = forward - strafe + turn;
-double backRight = forward + strafe - turn;
+private static final double MAX_SPEED = 0.35;
 ```
 
-Your motor direction contract may change the observed signs. Complete a table for
-pure forward, pure strafe, pure turn, and a combined input before running code.
+`0.35` is an example training limit. Replace it with the value in the team's
+verified robot contract. It must remain between `0.0` and `1.0`.
 
-Normalize without changing the ratio between wheels:
+## Watch 13:03–the four wheel equations
+
+Resume the [video at 13:03](https://www.youtube.com/watch?v=sFCO4du5IZk&t=783s).
+Pause as soon as all four raw wheel-power expressions are on screen.
+
+Add the method and only its first four calculations:
 
 ```java
-double denominator = Math.max(
-        Math.abs(forward) + Math.abs(strafe) + Math.abs(turn), 1.0);
+public void driveRobotRelative(double forward, double right, double rotate) {
+    double frontLeftPower = forward + right + rotate;
+    double frontRightPower = forward - right - rotate;
+    double backRightPower = forward + right - rotate;
+    double backLeftPower = forward - right + rotate;
+}
 ```
 
-Divide each raw command by `denominator`, then apply one reviewed training scale.
-Keep this calculation in a hardware-independent method so it can be checked with
-ordinary Java tests.
+Each input contributes to every wheel:
 
-## Build and test in layers
+| Request | Front left | Front right | Back left | Back right |
+|---|---:|---:|---:|---:|
+| Forward | + | + | + | + |
+| Right | + | − | − | + |
+| Counterclockwise rotation | + | − | + | − |
 
-1. Add tests proving every output remains in `[-1.0, 1.0]` and pure inputs have
-   the expected sign pattern.
-2. Have the OpMode read sticks and call one drivetrain `drive(...)` operation.
-3. Report forward, strafe, turn, scale, and all four applied powers.
-4. Test wheels raised before placing the robot on the floor.
+These signs assume the motor directions were corrected in `initialize(...)`.
 
-| Floor test | Verify |
+### Predict before continuing
+
+Calculate the four raw values:
+
+| `forward` | `right` | `rotate` | FL | FR | BL | BR |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1.0 | 0.0 | 0.0 | | | | |
+| 0.0 | 1.0 | 0.0 | | | | |
+| 0.0 | 0.0 | 1.0 | | | | |
+| 1.0 | 1.0 | 0.0 | | | | |
+
+The last row produces values outside the legal motor-power range. Clipping each
+wheel separately would distort the requested direction, so the method will scale
+all four by the same amount.
+
+## Resume until normalization is complete
+
+Continue the video and pause after the four `Math.max(...)` lines.
+
+Add this below the raw calculations:
+
+```java
+double maxPower = 1.0;
+maxPower = Math.max(maxPower, Math.abs(frontLeftPower));
+maxPower = Math.max(maxPower, Math.abs(frontRightPower));
+maxPower = Math.max(maxPower, Math.abs(backRightPower));
+maxPower = Math.max(maxPower, Math.abs(backLeftPower));
+```
+
+Starting at `1.0` matters:
+
+- if every raw value is already between −1 and 1, division will not increase it;
+- if one magnitude exceeds 1, that magnitude becomes the common divisor; and
+- every wheel keeps the same ratio to the others.
+
+For `forward = 1.0`, `right = 1.0`, and `rotate = 0.0`, the raw front-left and
+back-right values are `2.0`. Dividing every value by `2.0` keeps the requested
+diagonal direction while bringing all outputs into range.
+
+## Resume until motor power is applied
+
+Finish the **Robot Orientated Drive Method** chapter at 19:31. Add:
+
+```java
+frontLeftDrive.setPower(MAX_SPEED * frontLeftPower / maxPower);
+frontRightDrive.setPower(MAX_SPEED * frontRightPower / maxPower);
+backLeftDrive.setPower(MAX_SPEED * backLeftPower / maxPower);
+backRightDrive.setPower(MAX_SPEED * backRightPower / maxPower);
+```
+
+Read one line from right to left:
+
+1. Divide the raw value by the common maximum.
+2. Multiply by the approved maximum speed.
+3. Send the result to the correct motor.
+
+## Create the robot-relative OpMode
+
+Create `RobotRelativeDriveOpMode.java`:
+
+```java
+package org.firstinspires.ftc.teamcode.level3;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.level3.subsystems.MecanumDrive;
+
+@TeleOp(name = "L3 Robot Relative Drive", group = "Level 3")
+public final class RobotRelativeDriveOpMode extends OpMode {
+    private final MecanumDrive drive = new MecanumDrive();
+
+    @Override
+    public void init() {
+        drive.initialize(hardwareMap);
+        telemetry.addData("Status", "Initialized; wheels must be raised");
+        telemetry.update();
+    }
+
+    @Override
+    public void loop() {
+        double forward = -gamepad1.left_stick_y;
+        double right = gamepad1.left_stick_x;
+        double rotate = gamepad1.right_stick_x;
+
+        drive.driveRobotRelative(forward, right, rotate);
+
+        telemetry.addData("Mode", "Robot relative");
+        telemetry.addData("Forward", "%.2f", forward);
+        telemetry.addData("Right", "%.2f", right);
+        telemetry.addData("Rotate", "%.2f", rotate);
+        telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+        drive.stop();
+    }
+}
+```
+
+Unlike `LinearOpMode`, an iterative `OpMode` separates `init()`, repeated
+`loop()` calls, and `stop()`. Do not add your own inner loop or `sleep()`.
+
+## Test in two stages
+
+### Stage 1 — Wheels raised
+
+| Input | Verify |
 |---|---|
-| Forward only | Robot translates without a strong turn or strafe. |
-| Strafe only | Robot moves sideways in the predicted direction. |
-| Turn only | Robot rotates in place. |
-| Combined input | No command exceeds the approved scale. |
-| Stop | All four commands return to zero. |
+| Left stick forward | All wheels indicate robot-forward motion. |
+| Left stick right | Wheel directions indicate a right strafe. |
+| Right stick right | Wheel directions indicate a clockwise turn. |
+| Both sticks released | All four wheels stop. |
+| Driver Station Stop | All four wheels stop immediately. |
 
-Change one sign or direction at a time and repeat the pure-input tests after each
-change.
+### Stage 2 — Floor test
+
+After a mentor approves Stage 1, clear the floor and drive at the training limit:
+
+| Input | Verify |
+|---|---|
+| Forward and backward | Motion follows the robot's front and rear. |
+| Left and right | Robot strafes without an unexpected turn. |
+| Rotate | Robot turns in place with the expected stick direction. |
+| Combined translation and rotation | Motion remains controllable and no output exceeds the training limit. |
+
+Fix configuration and direction errors before changing formulas.
+
+## Git checkpoints
+
+Commit the calculation first:
+
+```text
+Add normalized robot-relative mecanum calculation
+```
+
+After both physical test stages pass, commit the OpMode:
+
+```text
+Verify robot-relative mecanum drive
+```
 
 ## Ask your AI tutor
 
-> Review my mecanum calculation and tests without editing. Check pure forward,
-> strafe, turn, combined saturation, zero input, and preservation of wheel-power
-> ratios during normalization.
+> Trace my four wheel calculations for forward, right strafe, clockwise turn,
+> and a combined command. Verify normalization preserves ratios and every final
+> output stays within the configured training limit. Do not replace the method
+> with a library call.
 
 ## Check your work
 
-Your PR includes the prediction table, automated test output, and five hardware
-results. Explain why clipping each wheel independently is not equivalent to
-normalization. Continue to [3.3](../03-driver-intent/README.md).
+- [ ] I can explain each sign in the wheel-mixing table.
+- [ ] Combined inputs are normalized with one common divisor.
+- [ ] The approved training limit is applied after normalization.
+- [ ] Robot-relative forward follows the robot after it turns.
+- [ ] Releasing the sticks and pressing Stop both stop every wheel.
+
+Continue to [3.5](../05-field-relative-mecanum-drive/README.md) to rotate the
+driver's request by the measured heading.
 
 ## Reflect
 
-What would show correct mixing math but an incorrect motor direction?
+Why does independently clipping four raw wheel powers change the direction the
+driver requested?
 
-END SOURCE FILE: level-3/02-robot-centric-mecanum-drive/README.md
+END SOURCE FILE: level-3/04-robot-relative-mecanum-drive/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-3/03-driver-intent/README.md
+BEGIN SOURCE FILE: level-3/05-field-relative-mecanum-drive/README.md
 ======================================================================
 
-# 3.3: Turn Gamepad Input into Driver Intent
+# 3.5: Field-Relative Mecanum Drive
 
-You will make the drivetrain easier to control with named input processing rather
-than scattering signs, deadbands, and scale factors through the OpMode.
+Robot-relative drive now converts a command into four verified wheel powers.
+Field-relative drive will not replace that work. It will rotate the driver's
+forward/right request into the robot's coordinate frame and call the tested
+method.
+
+## Your mission
+
+| | |
+|---|---|
+| **Time** | 75–90 minutes |
+| **FTC focus** | vector magnitude, angle, yaw compensation, method reuse |
+| **Git focus** | add one coordinate transformation without rewriting drive output |
+| **AI tutor** | trace coordinate values at known headings |
+
+## Your goal
+
+By the end of this lesson, you can:
+
+- describe a joystick request as a direction and magnitude;
+- explain why robot heading is subtracted from the requested direction;
+- convert the result back into robot-relative forward and right values;
+- reuse `driveRobotRelative(...)` for final wheel output; and
+- compare robot-relative and field-relative behavior on the same robot.
+
+## Get ready
+
+Do not begin until:
+
+- the robot-relative floor test from 3.4 passes;
+- the IMU heading test from 3.3 passes;
+- the robot has a marked field-forward starting direction; and
+- the driver can reach Driver Station Stop without entering the test area.
+
+## Watch 19:31–the polar conversion
+
+Resume the [video at 19:31](https://www.youtube.com/watch?v=sFCO4du5IZk&t=1171s).
+Pause after `theta` and `r` have been calculated.
+
+Add this new method to `MecanumDrive`:
+
+```java
+public void driveFieldRelative(double forward, double right, double rotate) {
+    double theta = Math.atan2(forward, right);
+    double r = Math.hypot(right, forward);
+}
+```
+
+The gamepad supplies Cartesian components:
+
+- `right` is the horizontal component;
+- `forward` is the vertical component;
+- `theta` is the requested direction; and
+- `r` is the requested distance from the stick center, or magnitude.
+
+`Math.atan2(forward, right)` safely determines the angle in every quadrant.
+`Math.hypot(right, forward)` calculates the vector magnitude.
+
+## Resume until heading is subtracted
+
+Pause after the call to `getYaw(AngleUnit.RADIANS)`. Add:
+
+```java
+theta = AngleUnit.normalizeRadians(
+        theta - getHeadingRadians());
+```
+
+Suppose the robot is turned 90° counterclockwise while the driver still requests
+field forward. The requested field angle has not changed, but the robot's front
+has. Subtracting the robot heading expresses the same request from the robot's
+new point of view.
+
+`normalizeRadians(...)` keeps the angle in a predictable range around one full
+rotation.
+
+## Resume through 23:03 — Convert and reuse
+
+Finish the **Field Orientated Drive Method** chapter. Add:
+
+```java
+double robotForward = r * Math.sin(theta);
+double robotRight = r * Math.cos(theta);
+
+driveRobotRelative(robotForward, robotRight, rotate);
+```
+
+The last line is the important design decision. Heading changes the translation
+request, but rotation remains the driver's direct turn request. The tested
+robot-relative method still owns wheel mixing, normalization, the training limit,
+and hardware output.
+
+The complete field-relative method is:
+
+```java
+public void driveFieldRelative(double forward, double right, double rotate) {
+    double theta = Math.atan2(forward, right);
+    double r = Math.hypot(right, forward);
+
+    theta = AngleUnit.normalizeRadians(
+            theta - getHeadingRadians());
+
+    double robotForward = r * Math.sin(theta);
+    double robotRight = r * Math.cos(theta);
+
+    driveRobotRelative(robotForward, robotRight, rotate);
+}
+```
+
+This follows FIRST's `RobotTeleopMecanumFieldRelativeDrive` SDK sample. The
+course names the transformed values explicitly to show the boundary between
+field and robot coordinates.
+
+## Predict at known headings
+
+Assume the driver pushes the left stick field-forward and requests no rotation:
+
+| Robot yaw | Expected robot-relative request |
+|---:|---|
+| 0° | forward |
+| +90° | strafe in the direction that still moves field-forward |
+| 180° or −180° | backward |
+| −90° | opposite strafe direction |
+
+Work through one row with `theta`, `r`, `robotForward`, and `robotRight` before
+testing hardware. Exact floating-point results near zero may appear as a very
+small positive or negative number.
+
+## Temporarily select field-relative drive
+
+In `RobotRelativeDriveOpMode.loop()`, temporarily replace:
+
+```java
+drive.driveRobotRelative(forward, right, rotate);
+```
+
+with:
+
+```java
+if (gamepad1.crossWasPressed()) {
+    drive.resetHeading();
+}
+
+drive.driveFieldRelative(forward, right, rotate);
+```
+
+Also change the telemetry mode to `"Field relative"`. Lesson 3.6 will create the
+final OpMode and allow both modes for comparison. Reset heading in this same
+OpMode after pointing the robot field-forward; do not rely on a reset performed
+by a previously stopped OpMode.
+
+## Test — Same field direction, different headings
+
+Start the drive OpMode, point the robot field-forward, and press Cross (✕) to
+establish zero before moving the sticks:
+
+| Test | Verify |
+|---|---|
+| Robot at 0°, stick forward | Robot moves field-forward. |
+| Robot near +90°, stick forward | Robot still moves field-forward. |
+| Robot near 180°, stick forward | Robot still moves field-forward. |
+| Right stick only | Robot rotates normally at every heading. |
+| Translate while rotating | Translation remains attached to the field. |
+| Release both sticks or press Stop | Every wheel stops. |
+
+If the 0° test fails, return to robot-relative drive. If 0° works but the 90° or
+180° tests fail, inspect IMU orientation, heading sign, reset procedure, and the
+field-relative transform.
+
+## Check the assembled `MecanumDrive`
+
+Compare your class with this completed learning version. Keep your team's
+verified names, directions, hub orientation, and power limit:
+
+```java
+package org.firstinspires.ftc.teamcode.level3.subsystems;
+
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
+public final class MecanumDrive {
+    private static final String FRONT_LEFT_NAME = "front_left_drive";
+    private static final String FRONT_RIGHT_NAME = "front_right_drive";
+    private static final String BACK_LEFT_NAME = "back_left_drive";
+    private static final String BACK_RIGHT_NAME = "back_right_drive";
+    private static final double MAX_SPEED = 0.35;
+
+    private DcMotor frontLeftDrive;
+    private DcMotor frontRightDrive;
+    private DcMotor backLeftDrive;
+    private DcMotor backRightDrive;
+    private IMU imu;
+
+    public void initialize(HardwareMap hardwareMap) {
+        frontLeftDrive =
+                hardwareMap.get(DcMotor.class, FRONT_LEFT_NAME);
+        frontRightDrive =
+                hardwareMap.get(DcMotor.class, FRONT_RIGHT_NAME);
+        backLeftDrive =
+                hardwareMap.get(DcMotor.class, BACK_LEFT_NAME);
+        backRightDrive =
+                hardwareMap.get(DcMotor.class, BACK_RIGHT_NAME);
+
+        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+
+        frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        frontLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        stop();
+
+        imu = hardwareMap.get(IMU.class, "imu");
+        RevHubOrientationOnRobot orientationOnRobot =
+                new RevHubOrientationOnRobot(
+                        RevHubOrientationOnRobot.LogoFacingDirection.UP,
+                        RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
+        imu.initialize(new IMU.Parameters(orientationOnRobot));
+    }
+
+    public void driveFieldRelative(double forward, double right, double rotate) {
+        double theta = Math.atan2(forward, right);
+        double r = Math.hypot(right, forward);
+
+        theta = AngleUnit.normalizeRadians(theta - getHeadingRadians());
+
+        double robotForward = r * Math.sin(theta);
+        double robotRight = r * Math.cos(theta);
+
+        driveRobotRelative(robotForward, robotRight, rotate);
+    }
+
+    public void driveRobotRelative(double forward, double right, double rotate) {
+        double frontLeftPower = forward + right + rotate;
+        double frontRightPower = forward - right - rotate;
+        double backRightPower = forward + right - rotate;
+        double backLeftPower = forward - right + rotate;
+
+        double maxPower = 1.0;
+        maxPower = Math.max(maxPower, Math.abs(frontLeftPower));
+        maxPower = Math.max(maxPower, Math.abs(frontRightPower));
+        maxPower = Math.max(maxPower, Math.abs(backRightPower));
+        maxPower = Math.max(maxPower, Math.abs(backLeftPower));
+
+        setTestPowers(
+                MAX_SPEED * frontLeftPower / maxPower,
+                MAX_SPEED * frontRightPower / maxPower,
+                MAX_SPEED * backLeftPower / maxPower,
+                MAX_SPEED * backRightPower / maxPower);
+    }
+
+    public void setTestPowers(
+            double frontLeft,
+            double frontRight,
+            double backLeft,
+            double backRight) {
+        frontLeftDrive.setPower(frontLeft);
+        frontRightDrive.setPower(frontRight);
+        backLeftDrive.setPower(backLeft);
+        backRightDrive.setPower(backRight);
+    }
+
+    public double getHeadingRadians() {
+        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+    }
+
+    public double getHeadingDegrees() {
+        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+    }
+
+    public void resetHeading() {
+        imu.resetYaw();
+    }
+
+    public void stop() {
+        if (frontLeftDrive != null) {
+            setTestPowers(0.0, 0.0, 0.0, 0.0);
+        }
+    }
+}
+```
+
+## Git checkpoint — Field transformation
+
+```text
+Add field-relative mecanum transformation
+```
+
+## Ask your AI tutor
+
+> Trace field-forward input through theta, magnitude, heading subtraction,
+> robotForward, robotRight, and the robot-relative method at headings 0°, 90°,
+> and 180°. Use my coordinate names and identify the first value that disagrees
+> with the expected motion.
+
+## Check your work
+
+- [ ] Field-relative drive calls the tested robot-relative method.
+- [ ] IMU yaw and trigonometric calculations use radians.
+- [ ] Translation stays field-relative as the robot turns.
+- [ ] Rotation remains under direct driver control.
+- [ ] The complete class still uses verified robot-specific constants.
+
+Continue to [3.6](../06-driver-controls-and-teleop/README.md) to assemble the
+driver-facing OpMode.
+
+## Reflect
+
+Why is the field-relative method easier to diagnose when it delegates final
+wheel output to robot-relative drive?
+
+END SOURCE FILE: level-3/05-field-relative-mecanum-drive/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-3/06-driver-controls-and-teleop/README.md
+======================================================================
+
+# 3.6: Driver Controls and the TeleOp
+
+The drivetrain class now owns the hardware and coordinate mathematics. The
+TeleOp's job is smaller: read the gamepad once, turn raw values into documented
+driver intent, select a drive mode, and report evidence.
+
+## Your mission
+
+| | |
+|---|---|
+| **Time** | 75–90 minutes |
+| **FTC focus** | iterative OpMode lifecycle, deadband, heading reset, diagnostic mode |
+| **Git focus** | review driver policy separately from drivetrain math |
+| **AI tutor** | trace input-to-output flow and find competing commands |
+
+## Your goal
+
+By the end of this lesson, you can:
+
+- explain the `init()`, `loop()`, and `stop()` lifecycle;
+- read each gamepad axis once per loop;
+- remove small joystick noise with a deadband;
+- drive field-relative by default and temporarily compare robot-relative mode;
+- reset field heading deliberately; and
+- keep the TeleOp responsive without an inner loop or sleep.
+
+## Get ready
+
+Confirm that robot-relative drive, IMU heading, and field-relative drive pass
+their separate tests. Keep the approved training-power limit in
+`MecanumDrive`, clear the drive area, and review these controls with the driver:
+
+| Control | Behavior |
+|---|---|
+| Left stick | Field forward/backward and right/left |
+| Right stick X | Rotate |
+| Right bumper | Precision scale |
+| Left bumper | Hold for robot-relative diagnostic |
+| Cross (✕) | Reset the current direction as field forward |
+
+## Watch 23:03–end — The thin OpMode
+
+Resume the [video at 23:03](https://www.youtube.com/watch?v=sFCO4du5IZk&t=1383s)
+and watch to the end.
+
+The video's final OpMode does three important things:
+
+1. creates one reusable drive object;
+2. initializes it with `hardwareMap`; and
+3. reads forward, strafe, and rotation before calling the drive method.
+
+FIRST's SDK sample adds two useful diagnostics: Cross/A resets yaw, and the left
+bumper temporarily selects robot-relative drive. We will keep both so a driver
+can distinguish an IMU problem from a drivetrain problem.
+
+## Start with the lifecycle
+
+Create `MecanumTeleOp.java`:
+
+```java
+package org.firstinspires.ftc.teamcode.level3;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.level3.subsystems.MecanumDrive;
+
+@TeleOp(name = "L3 Mecanum TeleOp", group = "Level 3")
+public final class MecanumTeleOp extends OpMode {
+    private final MecanumDrive drive = new MecanumDrive();
+
+    @Override
+    public void init() {
+        drive.initialize(hardwareMap);
+
+        telemetry.addData("Status", "Initialized");
+        telemetry.addData("Before PLAY", "Point robot field-forward");
+        telemetry.addData("Cross (X)", "Reset field heading");
+        telemetry.addData("Left bumper", "Hold for robot-relative drive");
+        telemetry.update();
+    }
+
+    @Override
+    public void loop() {
+        // Driver intent will go here.
+    }
+
+    @Override
+    public void stop() {
+        drive.stop();
+    }
+}
+```
+
+The FTC runtime calls `loop()` repeatedly. Do not place `while`, `sleep()`, or a
+busy wait inside it. Returning quickly lets the runtime read new controls and
+respond to Stop.
+
+## Read each input once
+
+Add this at the top of `loop()`:
+
+```java
+double rawForward = -gamepad1.left_stick_y;
+double rawRight = gamepad1.left_stick_x;
+double rawRotate = gamepad1.right_stick_x;
+
+double forward = applyDeadband(rawForward);
+double right = applyDeadband(rawRight);
+double rotate = applyDeadband(rawRotate);
+```
+
+Add this helper below `stop()`:
+
+```java
+private static final double JOYSTICK_DEADBAND = 0.05;
+
+private double applyDeadband(double value) {
+    return Math.abs(value) < JOYSTICK_DEADBAND ? 0.0 : value;
+}
+```
+
+Named raw and processed values make telemetry and diagnosis possible. The
+deadband turns small centered-stick noise into an exact zero.
+
+## Add precision mode
+
+Still in `loop()`, add:
+
+```java
+double precisionScale = gamepad1.right_bumper ? 0.50 : 1.0;
+forward *= precisionScale;
+right *= precisionScale;
+rotate *= precisionScale;
+```
+
+Scaling all three commands equally preserves the requested motion. The
+`MecanumDrive` training limit still applies after wheel mixing and normalization.
+
+## Reset and select the coordinate frame
+
+Add:
+
+```java
+if (gamepad1.crossWasPressed()) {
+    drive.resetHeading();
+}
+
+boolean robotRelative = gamepad1.left_bumper;
+if (robotRelative) {
+    drive.driveRobotRelative(forward, right, rotate);
+} else {
+    drive.driveFieldRelative(forward, right, rotate);
+}
+```
+
+Field-relative is the normal driver mode. Holding the left bumper is a diagnostic
+comparison, not a second permanent control scheme. If robot-relative works while
+field-relative fails, inspect heading initialization and the coordinate
+transformation.
+
+## Report the decision
+
+Finish `loop()` with:
+
+```java
+telemetry.addData("Drive mode",
+        robotRelative ? "Robot relative" : "Field relative");
+telemetry.addData("Heading degrees", "%.1f", drive.getHeadingDegrees());
+telemetry.addData("Raw forward", "%.2f", rawForward);
+telemetry.addData("Raw right", "%.2f", rawRight);
+telemetry.addData("Raw rotate", "%.2f", rawRotate);
+telemetry.addData("Forward command", "%.2f", forward);
+telemetry.addData("Right command", "%.2f", right);
+telemetry.addData("Rotate command", "%.2f", rotate);
+telemetry.addData("Precision scale", "%.2f", precisionScale);
+telemetry.update();
+```
+
+Telemetry now separates what the controller reported from what the program
+commanded.
+
+## Check the complete TeleOp
+
+```java
+package org.firstinspires.ftc.teamcode.level3;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.level3.subsystems.MecanumDrive;
+
+@TeleOp(name = "L3 Mecanum TeleOp", group = "Level 3")
+public final class MecanumTeleOp extends OpMode {
+    private static final double JOYSTICK_DEADBAND = 0.05;
+
+    private final MecanumDrive drive = new MecanumDrive();
+
+    @Override
+    public void init() {
+        drive.initialize(hardwareMap);
+
+        telemetry.addData("Status", "Initialized");
+        telemetry.addData("Before PLAY", "Point robot field-forward");
+        telemetry.addData("Cross (X)", "Reset field heading");
+        telemetry.addData("Left bumper", "Hold for robot-relative drive");
+        telemetry.update();
+    }
+
+    @Override
+    public void loop() {
+        double rawForward = -gamepad1.left_stick_y;
+        double rawRight = gamepad1.left_stick_x;
+        double rawRotate = gamepad1.right_stick_x;
+
+        double forward = applyDeadband(rawForward);
+        double right = applyDeadband(rawRight);
+        double rotate = applyDeadband(rawRotate);
+
+        double precisionScale = gamepad1.right_bumper ? 0.50 : 1.0;
+        forward *= precisionScale;
+        right *= precisionScale;
+        rotate *= precisionScale;
+
+        if (gamepad1.crossWasPressed()) {
+            drive.resetHeading();
+        }
+
+        boolean robotRelative = gamepad1.left_bumper;
+        if (robotRelative) {
+            drive.driveRobotRelative(forward, right, rotate);
+        } else {
+            drive.driveFieldRelative(forward, right, rotate);
+        }
+
+        telemetry.addData("Drive mode",
+                robotRelative ? "Robot relative" : "Field relative");
+        telemetry.addData("Heading degrees", "%.1f", drive.getHeadingDegrees());
+        telemetry.addData("Raw forward", "%.2f", rawForward);
+        telemetry.addData("Raw right", "%.2f", rawRight);
+        telemetry.addData("Raw rotate", "%.2f", rawRotate);
+        telemetry.addData("Forward command", "%.2f", forward);
+        telemetry.addData("Right command", "%.2f", right);
+        telemetry.addData("Rotate command", "%.2f", rotate);
+        telemetry.addData("Precision scale", "%.2f", precisionScale);
+        telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+        drive.stop();
+    }
+
+    private double applyDeadband(double value) {
+        return Math.abs(value) < JOYSTICK_DEADBAND ? 0.0 : value;
+    }
+}
+```
+
+## Test the driver contract
+
+| Scenario | Verify |
+|---|---|
+| Sticks released | Processed commands show `0.00` and robot remains stopped. |
+| Push left stick forward | Raw forward and command are positive. |
+| Hold right bumper | All three commands are half their normal values. |
+| Hold left bumper | Telemetry shows robot-relative; forward follows robot front. |
+| Release left bumper | Telemetry shows field-relative; forward follows field. |
+| Point field-forward and press Cross (✕) | Heading becomes approximately zero. |
+| Rotate while translating | Both requests update during the same loop. |
+| Press Driver Station Stop while moving | `stop()` commands every drive motor to zero. |
+
+## Git checkpoint — Driver-facing TeleOp
+
+```text
+Add field-relative mecanum TeleOp controls
+```
+
+## Ask your AI tutor
+
+> Trace one loop of my TeleOp from raw gamepad values through deadband, precision
+> scaling, mode selection, coordinate transformation, wheel normalization, and
+> motor output. Identify duplicate reads, competing drive calls, blocking work,
+> or missing Stop behavior.
+
+## Check your work
+
+- [ ] The OpMode reads each drive axis once per loop.
+- [ ] Small joystick noise becomes zero.
+- [ ] Field-relative is the normal mode.
+- [ ] Robot-relative mode helps isolate heading problems.
+- [ ] Cross (✕) resets yaw only on a new press.
+- [ ] `stop()` commands the entire drivetrain to zero.
+
+Continue to [3.7](../07-architecture-and-season-repository/README.md) to plan the
+architecture and move into the team's Season Repository.
+
+## Reflect
+
+Which telemetry value most quickly distinguishes joystick noise from a drivetrain
+or IMU problem?
+
+END SOURCE FILE: level-3/06-driver-controls-and-teleop/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-3/07-architecture-and-season-repository/README.md
+======================================================================
+
+# 3.7: Plan the Architecture and Enter the Season Repository
+
+From this lesson forward, all robot-code changes happen in the team's Season
+Repository. The course repository remains your instruction and reference source.
+
+Do not begin implementation until you can access the Season Repository, build its
+current target branch unchanged, and explain the architecture you plan to add.
 
 ## Your mission
 
 | | |
 |---|---|
 | **Time** | 60–90 minutes |
-| **FTC focus** | deadband, scaling, slow mode, observable intent |
-| **Git focus** | tests before behavior integration |
-| **AI tutor** | challenge boundary cases and control conflicts |
+| **FTC focus** | robot architecture, subsystem ownership, behavior preservation |
+| **Git focus** | repository handoff, baseline verification, feature branch |
+| **AI tutor** | challenge boundaries and assumptions without writing the design |
 
-## Design first
+## 1. Pass the repository-access gate
 
-Record the team's choices for stick mapping, deadband boundary, normal scale, slow
-scale, and slow-mode button. Predict output for `0`, just below the deadband,
-exactly at it, just above it, and full stick travel.
+Follow the [Season Repository Workflow](../../docs/season-repository-workflow.md).
+Show a coach that you can:
 
-Create small hardware-independent methods for deadband and scale. Decide whether
-input immediately outside the deadband jumps or is rescaled; either approach is
-acceptable when documented and tested. Keep FTC `gamepad` access in the OpMode.
+- open the repository on GitHub;
+- clone or open the correct local repository;
+- identify the branch named by the coach;
+- pull its current state;
+- build it without changing files;
 
-## Hands-on change
+If any baseline check fails, stop. Do not hide an existing failure inside the
+drivetrain architecture change.
 
-1. Read each gamepad axis once per loop and apply its sign once.
-2. Convert the raw values to named `forward`, `strafe`, and `turn` intent.
-3. Select normal or slow scale with an explicit priority rule.
-4. Call the drivetrain with processed intent.
-5. Show raw axes, processed intent, active mode, and applied wheel powers.
+## 2. Read both architecture documents
 
-| Scenario | Verify |
-|---|---|
-| Sticks centered | Intent and motor commands remain zero despite small drift. |
-| Deadband boundary | Behavior matches the documented comparison. |
-| Slow mode | Direction is unchanged and magnitude is reduced. |
-| Release slow mode | Normal scale returns immediately. |
-| Stop | Drivetrain stops regardless of previous input. |
+Read the course's [Thin, Domain-Oriented Robot Architecture](../../docs/robot-code-architecture.md).
+Then read `docs/architecture.md` in the Season Repository. The course page explains
+the general design rules; the Season Repository document records the team's actual
+packages, hardware, names, limits, and decisions.
 
-## Ask your AI tutor
+If the Season Repository does not yet contain `docs/architecture.md`, the coach
+must create or approve its initial version before this lesson continues.
 
-> Review my input-processing methods and tests without editing. Look for duplicate
-> sign changes, undocumented boundary behavior, a scale that can exceed one, and
-> telemetry that confuses raw input with applied output.
+## 3. Plan the smallest useful framework
 
-## Check your work
-
-The PR includes the input contract and boundary evidence. Explain where gamepad
-input becomes robot intent and why that decision does not belong in the hardware
-mapping class. Continue to [3.4](../04-first-subsystem/README.md).
-
-## Reflect
-
-Which input-processing choice most changed how the robot felt, and what evidence
-shows it preserved the driver's intended direction?
-
-END SOURCE FILE: level-3/03-driver-intent/README.md
-
-======================================================================
-BEGIN SOURCE FILE: level-3/04-first-subsystem/README.md
-======================================================================
-
-# 3.4: Build One Reusable Mechanism Subsystem
-
-You will move one already-tested mechanism behind operations named in team
-language so TeleOp and autonomous can use the same safe behavior.
-
-## Your mission
-
-| | |
-|---|---|
-| **Time** | 90–120 minutes |
-| **FTC focus** | subsystem boundary, commands, state, safe output |
-| **Git focus** | behavior-preserving refactor |
-| **AI tutor** | compare behavior before and after the move |
-
-Choose one intake, arm, lift, or servo mechanism that already works independently.
-Write its contract before coding:
-
-| Operation | Inputs | Output command | Completion evidence | Stop behavior |
-|---|---|---|---|---|
-| initialize | | | | |
-| primary action | | | | |
-| reverse/return | | | | |
-| stop | | | | |
-| update | | | | |
-
-Create a subsystem only for behavior that exists now. Keep hardware fields private
-and expose operations such as `intake()`, `eject()`, `moveTo(...)`, `stop()`, and
-query methods needed for telemetry. The subsystem must not read gamepads, call
-`waitForStart()`, or own Driver Station telemetry.
-
-Refactor one operation at a time. After each move, rerun its Level 2 hardware test
-and record whether behavior was preserved. If the mechanism needs ongoing work,
-give it a quick `update()` method that is called once per outer loop.
-
-## Ask your AI tutor
-
-> Review this refactor without editing. Trace each old hardware call to the new
-> subsystem operation, identify behavior changes, and flag lifecycle, gamepad, or
-> telemetry responsibilities that crossed the boundary.
-
-## Check your work
-
-The PR shows a clear extraction commit followed by a consumer change and includes
-before/after evidence. Explain one command from OpMode decision to final hardware
-call. Continue to [3.5](../05-mechanism-controls-and-limits/README.md).
-
-## Reflect
-
-Which boundary became clearer, and which further abstraction is still premature?
-
-END SOURCE FILE: level-3/04-first-subsystem/README.md
-
-======================================================================
-BEGIN SOURCE FILE: level-3/05-mechanism-controls-and-limits/README.md
-======================================================================
-
-# 3.5: Mechanism Controls, Limits, and Priority
-
-You will connect the second gamepad to the subsystem while making conflicts and
-safety limits explicit.
-
-## Your mission
-
-| | |
-|---|---|
-| **Time** | 90–120 minutes |
-| **FTC focus** | operator intent, edge detection, limits, precedence |
-| **Git focus** | requirement table as review evidence |
-| **AI tutor** | search for conflicting commands and unsafe retained output |
-
-Define each control in a table before code. Include normal action, reverse/manual
-override if approved, limit-sensor behavior, release behavior, and Driver Station
-Stop. Order the rules from highest to lowest priority.
-
-Inside one loop, read inputs and sensors once, select one intent, call one
-subsystem command, call `update()`, and report the decision. Do not let separate
-`if` statements issue contradictory commands later in the same loop.
-
-Test with powered outputs disabled first, then with conservative values:
-
-| Scenario | Verify |
-|---|---|
-| No buttons | Mechanism is stopped or holding its documented safe state. |
-| Primary action | Expected command begins and remains responsive. |
-| Conflicting buttons | The documented priority wins. |
-| Active limit | Motion farther into the limit is prevented. |
-| Move away from limit | Only the approved recovery direction is allowed. |
-| Stop | Powered outputs stop immediately. |
-
-## Ask your AI tutor
-
-> Review my decision table and TeleOp control block without editing. For each
-> input combination, name the winning rule, resulting subsystem call, limit
-> behavior, and test that proves it.
-
-## Check your work
-
-The PR includes normal, conflict, limit, recovery, and Stop evidence. Explain why
-the safety rule is visible in both code order and tests. Continue to
-[3.6](../06-teleop-integration-challenge/README.md).
-
-## Reflect
-
-Which conflict test gives the strongest evidence that safety priority works?
-
-END SOURCE FILE: level-3/05-mechanism-controls-and-limits/README.md
-
-======================================================================
-BEGIN SOURCE FILE: level-3/06-teleop-integration-challenge/README.md
-======================================================================
-
-# 3.6: TeleOp Integration Challenge
-
-Build a TeleOp in which one driver can move while one operator uses the mechanism,
-without either capability starving the control loop.
-
-## Required loop
+Plan only the structure needed for the existing drivetrain:
 
 ```text
-read gamepads and sensors
-→ choose drivetrain and mechanism intent
-→ command subsystems
-→ update every subsystem
-→ report telemetry
-→ repeat until Stop
+OpMode
+  -> Robot
+       -> DrivetrainSubsystem
+            -> four drive motors and drive-specific configuration
 ```
 
-## Requirements
+Your plan must answer:
 
-- Robot-centric drive supports deadband and a reduced-speed mode.
-- The mechanism follows the reviewed priority and limit rules.
-- No long `sleep`, inner waiting loop, or busy wait appears in active control.
-- Drive and mechanism can operate simultaneously.
-- Every powered subsystem has an explicit Stop path.
-- Telemetry distinguishes raw input, selected intent, subsystem state, command,
-  sensor/limit evidence, and fault reason.
-
-Pair with another programmer. Integrate through the public subsystem operations;
-do not reach into a partner's private hardware fields. Before moving hardware,
-walk through four scenarios: drive only, mechanism only, both together, and Stop
-during both.
-
-| Demonstration | Evidence |
+| Question | Decision |
 |---|---|
-| Drive while operating mechanism | Both respond during the same interval. |
-| Hold mechanism at a limit while driving | Drive remains responsive; unsafe mechanism motion is blocked. |
-| Create conflicting operator input | Documented priority wins. |
-| Stop during combined operation | Every powered output stops. |
-| Mentor-approved fault simulation | Telemetry explains the safe result. |
+| Which class owns each drive motor? | |
+| Which class owns motor directions and power limits? | |
+| Which public operations will TeleOp call? | |
+| How will `Robot.stop()` stop the drivetrain? | |
+| Which existing behavior must remain unchanged? | |
+| Which code can be copied, and which code must be adapted? | |
+| What evidence will show the refactor did not break TeleOp? | |
+
+Do not add empty packages or speculative abstractions for future mechanisms.
+
+## 4. Review the plan with a coach
+
+Walk through one complete command path:
+
+```text
+gamepad input -> TeleOp intent -> DrivetrainSubsystem -> motor commands
+```
+
+The coach approves the ownership boundaries, public operations, shutdown behavior,
+and test plan.
+
+## 5. Create the feature branch
+
+Return to the reviewed integration branch, pull its latest state, and create:
+
+```text
+feature/drive-subsystem
+```
+
+Confirm the current branch before editing. Do not create the branch from a stale
+student branch or from the course repository.
 
 ## Ask your AI tutor
 
-> Review my TeleOp without editing. Trace one drive command and one mechanism
-> command from input to hardware, find blocking work or competing output writes,
-> and propose a combined-operation test that could fail even if separate tests pass.
+> Review my drivetrain architecture plan without writing code. Check device
+> ownership, lifecycle responsibility, shutdown behavior, public operations,
+> behavior-preservation evidence, and any abstraction that is not yet justified.
+
+## Check your work
+
+You are ready for 3.8 when the baseline passes, the coach has approved the plan,
+the decisions are recorded, and `feature/drive-subsystem` is current.
+
+Continue to [3.8](../08-drive-subsystem-delivery/README.md).
+
+## Reflect
+
+Which design decision prevents two parts of the program from commanding the same
+motor?
+
+END SOURCE FILE: level-3/07-architecture-and-season-repository/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-3/08-drive-subsystem-delivery/README.md
+======================================================================
+
+# 3.8: Deliver the Drivetrain Framework
+
+Implement the approved architecture in the Season Repository while preserving the
+TeleOp behavior that passed in 3.7.
+
+## Your mission
+
+| | |
+|---|---|
+| **Time** | 2–3 hours plus review |
+| **FTC focus** | drivetrain subsystem, thin TeleOp, complete shutdown |
+| **Git focus** | focused commits, pull request, coach review, release tag |
+| **AI tutor** | review the change against the approved architecture and evidence |
+
+## 1. Implement one reviewed slice at a time
+
+Create the approved `Robot` and `DrivetrainSubsystem` structure. Move or copy only
+the drivetrain behavior needed by the current TeleOp. Preserve verified hardware
+names, motor directions, coordinate conventions, power limits, and Stop behavior.
+
+The finished boundary should have these properties:
+
+- the drivetrain subsystem exclusively owns the drive motors;
+- its hardware fields remain private;
+- the TeleOp expresses driver intent and does not configure motors;
+- `Robot` assembles the current subsystems and stops all powered outputs;
+- repeated `stop()` calls remain safe; and
+- no future mechanism framework is added without a current requirement.
+
+Build after every structural step. Keep compilation fixes separate from behavior
+changes when practical so reviewers can understand the history.
+
+## 2. Verify behavior preservation
+
+Repeat the same TeleOp checks recorded before the refactor:
+
+| Check | Before refactor | After refactor | Pass? |
+|---|---|---|---|
+| Build from a clean checkout | | | |
+| Forward and reverse | | | |
+| Left and right strafe | | | |
+| Rotate both directions | | | |
+| Reduced-power or precision mode | | | |
+| Driver Station Stop | | | |
+
+Also inspect telemetry and confirm that a stopped OpMode leaves every drivetrain
+motor at zero power. A successful build is not evidence that behavior was
+preserved.
+
+## 3. Commit and push the feature branch
+
+Review the diff and confirm it contains only the planned architecture, drivetrain,
+TeleOp, tests, and documentation changes. Commit meaningful checkpoints, then push
+`feature/drive-subsystem`.
+
+Never include passwords, Control Hub Wi-Fi credentials, generated build output,
+or unrelated formatting changes.
+
+## 4. Submit the pull request
+
+Open a pull request from `feature/drive-subsystem` into the integration branch
+named by the coach. Include:
+
+- the approved architecture decision or link;
+- the before-and-after verification table;
+- hardware and Driver Station configuration used;
+- build and TeleOp evidence;
+- known limitations or follow-up work; and
+- confirmation that Stop was tested.
+
+Do not merge your own pull request. Address coach comments on the same feature
+branch so the pull request updates in place.
+
+## 5. Merge and mark the milestone
+
+After approval, the coach merges the pull request and verifies the integration
+branch again. The coach then creates an annotated tag on the merged commit:
+
+```text
+v0.1
+```
+
+If the repository contains multiple seasons, use the season-qualified tag named in
+the [Season Repository Workflow](../../docs/season-repository-workflow.md).
+
+## Ask your AI tutor
+
+> Review only my drivetrain-framework diff. Compare it with the approved
+> architecture, identify behavior that may have changed, trace shutdown from the
+> OpMode to every motor, and list missing verification evidence. Do not edit.
 
 ## Finish Level 3
 
-Your PR includes the interface agreement, partner review, scenario evidence, and
-known limitations. Reflect: which facts belong to hardware, subsystem behavior,
-and TeleOp policy? Return to the [Level 3 checkpoint](../../levels/03-robot-systems-and-teleop.md#your-next-checkpoint).
+Level 3 is complete when the reviewed drivetrain framework is merged, the target
+branch passes the baseline checks, and the coach has created the `v0.1` milestone
+tag. Return to the [Level 3 checkpoint](../../levels/03-robot-systems-and-teleop.md#your-next-checkpoint).
 
 ## Reflect
 
-What problem was invisible while drive and mechanism were tested separately?
+Which test gave the strongest evidence that the refactor preserved behavior?
 
-END SOURCE FILE: level-3/06-teleop-integration-challenge/README.md
-
-======================================================================
-BEGIN SOURCE FILE: level-4/01-field-coordinates-and-poses/README.md
-======================================================================
-
-# 4.1: Field Coordinates and Poses
-
-Before the robot follows a path, you must be able to describe where it is. Pedro
-Pathing represents a pose as `x`, `y`, and heading; distance is normally inches
-and heading is radians.
-
-## Your mission
-
-| | |
-|---|---|
-| **Time** | 60–90 minutes |
-| **FTC focus** | coordinate frame, pose, units, start placement |
-| **Git focus** | review field facts separately from path code |
-| **AI tutor** | check conversions and assumptions against a field drawing |
-
-Read the current [Pedro coordinate reference](https://pedropathing.com/docs/pathing/reference/coordinates).
-Create a team field diagram showing the origin, positive axes, zero heading, and
-positive rotation. Mark the robot center used by localization—not its bumper.
-
-Choose a clear practice area and measure three named poses: `START`, `TARGET`, and
-`PARK`. Store headings with `Math.toRadians(...)` so the reviewed degree value is
-visible. Do not copy season coordinates from an example autonomous.
-
-## Predict and verify without path following
-
-1. Place the robot at `START` using repeatable physical references.
-2. Predict how reported `x`, `y`, and heading change for forward, left, and a
-   counterclockwise rotation.
-3. Push the unpowered robot through those motions while viewing localization.
-4. Compare the sign and units, not just whether numbers changed.
-
-| Motion | Expected change | Observed change | Pass? |
-|---|---|---|---|
-| Forward at zero heading | | | |
-| Left strafe | | | |
-| Counterclockwise turn | | | |
-
-## Ask your AI tutor
-
-> Review my coordinate diagram and pose constants without editing. Check origin,
-> axes, units, robot reference point, radians, and whether each claim needs a
-> physical measurement.
-
-## Check your work
-
-Your PR includes the diagram and signed-motion evidence. Explain why the same
-physical spot can be described differently in two coordinate systems. Continue
-to [4.2](../02-localization-evidence/README.md).
-
-## Reflect
-
-Which placement error could look like a localizer error?
-
-END SOURCE FILE: level-4/01-field-coordinates-and-poses/README.md
+END SOURCE FILE: level-3/08-drive-subsystem-delivery/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-4/02-localization-evidence/README.md
+BEGIN SOURCE FILE: level-4/01-pedro-installation/README.md
 ======================================================================
 
-# 4.2: Make Localization Trustworthy
+# 4.1: Install Pedro Pathing Without Breaking TeleOp
 
-You will configure the team's actual localizer using the matching current Pedro
-tuning guide, then measure error instead of declaring that the pose “looks right.”
-
-## Get ready
-
-A mentor must pin and record the Pedro Pathing version, prepare the current
-Quickstart or approved dependency integration, and identify the installed
-localizer. Follow only the matching official guide under
-[Pedro localization tuning](https://pedropathing.com/docs/pathing/tuning/localization).
-Do not combine constants from another Pedro version or another robot.
-
-Record hardware names, encoder directions, pod or sensor offsets, units, firmware
-requirements, and the source of every initial value. Build before connecting.
-
-## Test loop
-
-For each trial, reset to the same measured pose, move the robot through a known
-translation or rotation, return it to the reference, and record:
-
-| Trial | Expected pose | Reported pose | X error | Y error | Heading error |
-|---|---|---|---:|---:|---:|
-| Forward and return | | | | | |
-| Strafe and return | | | | | |
-| Rotate and return | | | | | |
-| Combined motion | | | | | |
-
-Change only one reviewed constant between trials. A repeatable bias suggests a
-different problem than random variation; preserve the raw evidence either way.
-
-## Ask your AI tutor
-
-> Analyze my localization table without changing constants. Separate sign or
-> geometry mistakes from scale error and run-to-run variation, then recommend the
-> single next measurement that would best distinguish them.
-
-## Check your work
-
-The PR records version, configuration, measurements, changes, and repeated results.
-You are not finished merely because the field display moves. Continue to
-[4.3](../03-first-pedro-path/README.md).
-
-## Reflect
-
-Did the evidence show bias, random variation, or both, and why does that matter?
-
-END SOURCE FILE: level-4/02-localization-evidence/README.md
-
-======================================================================
-BEGIN SOURCE FILE: level-4/03-first-pedro-path/README.md
-======================================================================
-
-# 4.3: Follow One Straight Path
-
-You will build a short `PathChain`, start it once, and keep the follower updating
-until it reports completion.
+Install the coach-approved Pedro Pathing version into the existing Season
+Repository, choose one dashboard, and prove that the drivetrain still works before
+beginning tuning.
 
 ## Your mission
 
 | | |
 |---|---|
 | **Time** | 90–120 minutes |
-| **FTC focus** | follower lifecycle, `BezierLine`, completion, stop |
-| **Git focus** | path definition and run evidence |
-| **AI tutor** | trace lifecycle and identify repeated-start bugs |
+| **FTC focus** | dependency integration, drivetrain and localizer prerequisites |
+| **Git focus** | `feature/pedro-pathing`, regression checkpoint |
+| **AI tutor** | compare the diff with the pinned official installation guide |
 
-Use the pinned version's generated `Constants.createFollower(hardwareMap)`. Build
-one conservative line from the measured `START` to a nearby `TARGET`:
+## 1. Verify the hardware choice
 
-```java
-PathChain toTarget = follower.pathBuilder()
-        .addPath(new BezierLine(START, TARGET))
-        .setConstantHeadingInterpolation(START.getHeading())
-        .build();
+Read the current [Pedro Pathing introduction](https://pedropathing.com/docs/pathing).
+
+Verify the Hardware before starting
+
+- which physical robot and omnidirectional drivetrain you will use
+- the four drive-motor configuration names and directions
+- which localization hardware is installed (pinpoint, OTOS, etc)
+- odometry-pod type, placement, and encoder connections
+
+Do not proceed because the robot “should” have odometry. Inspect the hardware and active Driver Station configuration.
+
+## 2. Create the feature branch
+
+Start from your season's main branch, create a feature branch
+
+```text
+feature/pedro-pathing
 ```
 
-During initialization, create the follower and path and set the starting pose.
-After Start, call `followPath(toTarget)` exactly once. Inside the one active loop,
-call `follower.update()` every pass and report pose, busy state, and elapsed time.
-`followPath(...)` starts work; it does not block until the motion finishes.
+## 3. Install the pinned version
 
-Test first with drive power disabled or wheels supported, then in a cleared area.
-Verify start placement, direction, heading, completion, final pose error, timeout
-behavior, and Driver Station Stop. Do not loosen constraints just to hide a wrong
-start pose or localization error.
+Follow the [official installation guide](https://pedropathing.com/docs/pathing/installation) to install Pedro Pathing.  Follow the
+approved manual-integration path.  Do not replace the repository by cloning the Quickstart over it.
 
-## Ask your AI tutor
+## 4. Choose one dashboard
 
-> Review my first-path OpMode without editing. Confirm the path starts once,
-> `follower.update()` runs every active loop, completion uses observable evidence,
-> and Stop cannot be trapped behind another loop.
+Review the official [dashboard comparison](https://pedropathing.com/docs/pathing/dashboard). Decide on which you want to use and follow the appropriate instructions to install it.
 
-## Check your work
+## 5. Build and rerun TeleOp
 
-Record expected and observed final poses for at least three identical runs and
-explain what `isBusy()` does and does not prove. Continue to
-[4.4](../04-heading-curves-and-chains/README.md).
+Before tuning:
 
-## Reflect
+1. synchronize Gradle and build the complete project
+2. confirm the existing TeleOp still appears on the Driver Station
+3. repeat forward, strafe, rotate, precision-mode, and Stop checks
+4. open the selected dashboard and verify telemetry reaches it
 
-Why does `followPath(...)` run once while `follower.update()` runs repeatedly?
+Commit and push the installation result only after this regression passes. Use a focused commit message such as:
 
-END SOURCE FILE: level-4/03-first-pedro-path/README.md
-
-======================================================================
-BEGIN SOURCE FILE: level-4/04-heading-curves-and-chains/README.md
-======================================================================
-
-# 4.4: Heading, Curves, and Path Chains
-
-You will separate where the robot travels from which direction it faces.
-
-Draw and predict three paths before running them: a straight line with constant
-heading, a straight line with linear heading interpolation, and a gentle Bézier
-curve with a reviewed control point. Pedro headings are radians.
-
-Build each as a `PathChain` using the pinned version's API. Test one change at a
-time and record whether the unexpected result came from geometry, heading,
-localization, or follower tuning. Then join two verified segments into one short
-chain and verify that their shared pose agrees.
-
-| Path | Position goal | Heading goal | Expected end | Observed end |
-|---|---|---|---|---|
-| Constant-heading line | | | | |
-| Turning line | | | | |
-| Curve | | | | |
-| Two-segment chain | | | | |
+```text
+Install pinned Pedro Pathing dependencies
+```
 
 ## Ask your AI tutor
 
-> Review my path definitions without editing. For each segment, describe geometry
-> separately from heading interpolation, check endpoint continuity and radians,
-> and identify the smallest test that isolates an error.
+> Compare my installation diff with the pinned Pedro guide. Identify unpinned
+> versions, copied files without a source, SDK-setting changes, duplicate dashboard
+> dependencies, and any reason the existing TeleOp regression is incomplete.
 
 ## Check your work
 
-The PR contains drawings, definitions, and repeated end-pose evidence. Explain why
-a correct curve can still have a wrong heading. Continue to
-[4.5](../05-tuning-with-evidence/README.md).
+The Season Repository builds, TeleOp behavior is unchanged, the dashboard works,
+and the feature branch contains a clean installation checkpoint. Continue to
+[4.2](../02-constants-and-localization/README.md).
 
-## Reflect
-
-Which test best separated geometry from heading interpolation?
-
-END SOURCE FILE: level-4/04-heading-curves-and-chains/README.md
+END SOURCE FILE: level-4/01-pedro-installation/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-4/05-tuning-with-evidence/README.md
+BEGIN SOURCE FILE: level-4/02-constants-and-localization/README.md
 ======================================================================
 
-# 4.5: Tune with Evidence
+# 4.2: Constants and Localization
 
-Tuning is a controlled experiment. Follow the current official
-[Pedro tuning sequence](https://pedropathing.com/docs/pathing/tuning) for the
-pinned version; do not paste constants from another robot.
+In this lesson you will define the Constants, configure the Localizer, Test the Pose.  This step is important, if Localization is incorrect or has errors it will affect the accuracy of your movements and your autonomous.
 
-## Experiment rule
+## Tasks
 
-For every change, record the test, constant, old value, new value, reason,
-quantitative result, and whether the change was kept. Change one category at a
-time. Preserve a known-good commit so recovery does not depend on memory.
+Using the official documentation, follow these steps
+- Read and understand the different Constants: [Constants](https://pedropathing.com/docs/pathing/constants)
+- Read the Tuning Overview: [Tuning Overview](https://pedropathing.com/docs/pathing/tuning)
+- Follow Setup Instructions: [Tuning Setup](https://pedropathing.com/docs/pathing/tuning/setup)
+- Follow Localization Instructions for Pinpoint: [Localization](https://pedropathing.com/docs/pathing/tuning/localization)
+- Run the Localization Test at the end of the instructions
 
-Measure repeatability, not one impressive run:
 
-| Run | X error | Y error | Heading error | Completion time | Oscillation/overshoot |
-|---:|---:|---:|---:|---:|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+## Completion
+This lesson is complete when
+- you have completed all of the Setup and Localization Instructions
+- you can run the robot on the field and it drives correctly
+- the x and y values in panels move in the proper directions, as documented
+- you can see the robot moving in Panels on the Field diagram
 
-Test at the approved training power and battery conditions. If results drift,
-inspect mechanical looseness, wheel traction, start placement, and localization
-before changing follower gains.
+## Git checkpoint
+Commit and push your changes when you have achieved all of the above
+
+END SOURCE FILE: level-4/02-constants-and-localization/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-4/03-tuning-tests/README.md
+======================================================================
+
+# 4.3: Tune Pedro Pathing
+
+Complete [4.2: Establish Constants and Trustworthy Localization](../02-constants-and-localization/README.md)
+before starting this lesson. If the robot's reported position is wrong, fix
+localization before tuning.
+
+Keep the official [Pedro tuning guide](https://pedropathing.com/docs/pathing/tuning)
+open. Follow Pedro's instructions and use the checks below to verify each section.
+
+## Velocity tuners
+
+Follow Pedro's [Velocity Tuners](https://pedropathing.com/docs/pathing/tuning/velocity).
+
+- [ ] Complete the Forward Velocity Tuner.
+- [ ] Save the measured X velocity in the drivetrain constants.
+- [ ] Complete the Lateral Velocity Tuner.
+- [ ] Save the measured Y velocity in the drivetrain constants.
+- [ ] Rebuild and deploy.
+
+## Heading
+
+Follow Pedro's [Heading Tuning](https://pedropathing.com/docs/pathing/tuning/heading).
+
+- [ ] The robot corrects toward its original heading.
+- [ ] The correction is reasonably quick without continually oscillating.
+- [ ] Copy the final Panels values into `Constants.java`.
+- [ ] Rebuild and deploy.
+
+## Predictive Braking
+
+Follow Pedro's [Predictive Braking Configuration](https://pedropathing.com/docs/pathing/tuning/drive-algorithm/predictive/configuration).
+
+Use Predictive Braking for your first robot because it is simpler to configure
+and tune. You might revisit PIDF later if the robot needs finer control over
+acceleration, braking, or its response to large and small errors.
+
+- [ ] Run the automatic Predictive Braking tuner.
+- [ ] Save `kLinear` and `kQuadratic` in the robot's constants.
+- [ ] Run the Line Test and adjust `kP`.
+- [ ] The robot stops accurately without jittering.
+- [ ] Save all final values in code, then rebuild and deploy.
+
+## Final tests
+
+Follow Pedro's [Tests](https://pedropathing.com/docs/pathing/tuning/tests). For
+this course, complete all three tests:
+
+- [ ] Line Test
+- [ ] Triangle Test
+- [ ] Circle Test
+
+Each test should repeat consistently without large position errors, excessive
+oscillation, or unstable movement. These tests loop until you press Stop.
+
+## Troubleshooting
+
+| Symptom | First things to check |
+|---|---|
+| Robot moves in the wrong direction | Motor directions, encoder directions, and Pinpoint X/Y connections |
+| Reported pose moves incorrectly | Return to Lesson 4.2; fix localization before tuning |
+| Robot turns 180 degrees or corrects the wrong way | Heading sign, localizer orientation, and encoder directions |
+| Robot corrects too slowly | Increase P gradually |
+| Robot oscillates around the target | Reduce P, then check localization noise and mechanical play |
+| Robot jitters while stopping | Reduce Predictive Braking `kP` to the last stable value |
+| Velocity test never stops | Stop manually and verify localization direction, distance measurement, and encoder operation |
+| Robot does not move | Check hardware names, motor power, drivetrain configuration, and selected tuner |
+| Values work until restart | Copy the Panels values into `Constants.java`, rebuild, and deploy |
+| Results vary between runs | Check battery condition, wheel slip, loose odometry pods, drivetrain binding, and starting pose |
+| A final test works once but later fails | Keep troubleshooting; one successful run is not repeatable tuning |
+| Test continues indefinitely | This is expected; the final tests loop until Stop is pressed |
+
+## You are done with this section when
+
+- [ ] Forward and lateral velocity values are saved in code.
+- [ ] Heading correction is stable.
+- [ ] Predictive Braking is configured and saved.
+- [ ] Line, Triangle, and Circle Tests work consistently.
+- [ ] The project has been rebuilt using the saved constants.
+- [ ] Changes are committed and pushed.
+
+Continue to [4.4: Build a Path by Hand](../04-hand-built-path/README.md).
+
+END SOURCE FILE: level-4/03-tuning-tests/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-4/04-hand-built-path/README.md
+======================================================================
+
+# 4.4: Build Your First Pedro Paths
+
+In this lesson you will create your first Autonomous OpMode, follow a straight
+path, and then build a path with a curved turn.
+
+## Create an Autonomous OpMode
+
+An Autonomous OpMode has a simple lifecycle:
+
+`initialize -> wait for Start -> begin the path once -> update until complete or stopped`
+
+Create a Java class in `TeamCode`. Use your project's package name and import the
+`Constants` class created in Lesson 4.2.
+
+```java
+import com.pedropathing.follower.Follower;
+import com.pedropathing.geometry.BezierLine;
+import com.pedropathing.geometry.Pose;
+import com.pedropathing.paths.PathChain;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+
+// Makes this OpMode appear on the Driver Station.
+@Autonomous(name = "First Pedro Auto", group = "Learning")
+public class FirstPedroAuto extends LinearOpMode {
+
+    private final Pose startPose =
+            new Pose(24, 24, Math.toRadians(0));
+
+    private final Pose endPose =
+            new Pose(72, 24, Math.toRadians(0));
+
+    private Follower follower;
+    private PathChain path;
+
+    private void buildPath() {
+        // Describes the movement but does not move the robot.
+        path = follower.pathBuilder()
+                .addPath(new BezierLine(startPose, endPose))
+                .setConstantHeadingInterpolation(startPose.getHeading())
+                .build();
+    }
+
+    @Override
+    public void runOpMode() {
+        // Connect Pedro to the robot configured in the earlier lessons.
+        follower = Constants.createFollower(hardwareMap);
+
+        // Build paths before the match starts.
+        buildPath();
+
+        // This must match where the robot is physically placed.
+        follower.setStartingPose(startPose);
+
+        telemetry.addLine("Ready");
+        telemetry.update();
+
+        waitForStart();
+
+        if (isStopRequested()) {
+            return;
+        }
+
+        // Start the path exactly once.
+        follower.followPath(path);
+
+        // isBusy() is true while Pedro is still following the path.
+        while (opModeIsActive() && follower.isBusy()) {
+            // Performs the path-following work and must run continuously.
+            follower.update();
+
+            telemetry.addData("x", follower.getPose().getX());
+            telemetry.addData("y", follower.getPose().getY());
+            telemetry.addData("heading", follower.getPose().getHeading());
+            telemetry.update();
+        }
+    }
+}
+```
+
+- `@Autonomous` makes the OpMode appear on the Driver Station.
+- `Constants.createFollower()` connects Pedro to the configured robot.
+- `buildPath()` describes the movement but does not move the robot.
+- `setStartingPose()` must match where the robot is physically placed.
+- `followPath()` starts the movement.
+- `follower.update()` performs the path-following work.
+- `follower.isBusy()` reports whether Pedro is still following the path.
+
+Build and deploy before running the path. Confirm that **First Pedro Auto** appears
+on the Driver Station.
+
+## Follow the straight path
+
+Read Pedro's [Coordinates](https://pedropathing.com/docs/pathing/reference/coordinates)
+and [Path Builder](https://pedropathing.com/docs/pathing/reference/path-builder)
+pages.
+
+The example path should:
+
+- start at `(24, 24)`;
+- travel 48 inches in a straight line;
+- maintain a heading of 0 degrees; and
+- finish near `(72, 24)`.
+
+Adjust the coordinates if the example does not fit your test area.
+
+- [ ] Place the robot at the starting pose.
+- [ ] Run the OpMode and verify the robot travels in the expected direction.
+- [ ] Verify the robot maintains its heading and finishes near the end pose.
+- [ ] Repeat the path successfully.
+- [ ] Commit and push the working straight path.
+
+## Understand paths and headings
+
+- A `Pose` contains X, Y, and heading.
+- A `BezierLine` travels directly between two poses.
+- A `BezierCurve` uses one or more control points to shape a turn.
+- A control point pulls the curve toward it; it is not usually a point the robot
+  passes through.
+- Path geometry controls where the robot moves.
+- [Heading interpolation](https://pedropathing.com/docs/pathing/reference/interpolation)
+  controls where the robot faces.
+- Pedro headings use radians. Use `Math.toRadians()` when thinking in degrees.
+
+## Build a path with a turn
+
+Keep the same OpMode lifecycle. Replace the poses and `buildPath()` method with
+the following three-segment path:
+
+```java
+private final Pose startPose =
+        new Pose(24, 24, Math.toRadians(0));
+
+private final Pose straightEnd =
+        new Pose(60, 24, Math.toRadians(0));
+
+private final Pose turnControl =
+        new Pose(84, 24);
+
+private final Pose turnEnd =
+        new Pose(84, 48, Math.toRadians(90));
+
+private final Pose finishPose =
+        new Pose(84, 84, Math.toRadians(90));
+
+private void buildPath() {
+    path = follower.pathBuilder()
+            .addPath(new BezierLine(startPose, straightEnd))
+            .setConstantHeadingInterpolation(startPose.getHeading())
+
+            .addPath(new BezierCurve(
+                    straightEnd,
+                    turnControl,
+                    turnEnd))
+            .setLinearHeadingInterpolation(
+                    straightEnd.getHeading(),
+                    turnEnd.getHeading())
+
+            .addPath(new BezierLine(turnEnd, finishPose))
+            .setConstantHeadingInterpolation(finishPose.getHeading())
+
+            .build();
+}
+```
+
+Add the `BezierCurve` import:
+
+```java
+import com.pedropathing.geometry.BezierCurve;
+```
+
+This path should:
+
+1. travel east while facing east;
+2. curve around the corner while turning from 0 to 90 degrees; and
+3. travel north while facing north.
+
+Each heading interpolation applies to the path immediately before it.
+
+- [ ] The robot follows all three segments continuously.
+- [ ] The robot turns smoothly during the curve.
+- [ ] The robot finishes near `finishPose` facing 90 degrees.
+- [ ] The path works repeatedly from the same starting position.
+- [ ] Driver Station Stop works while the robot is moving.
+
+## Troubleshooting
+
+| Symptom | First things to check |
+|---|---|
+| Robot travels in the wrong direction | Pose coordinates and Lesson 4.2 localization |
+| Robot turns before it begins moving | Starting heading does not match the path's constant heading |
+| Robot faces the wrong direction | Degrees were used instead of radians, or the wrong heading interpolation was selected |
+| Curve bends the wrong way | Move the control point to the other side of the start/end line |
+| Curve is too sharp | Move the control point farther away to create a larger turn radius |
+| Robot cuts inside the expected turn | Remember that a control point shapes the curve; it is not a waypoint |
+| Robot jerks at a segment transition | Check that adjacent segment endpoints match and the curve joins them smoothly |
+| Path keeps restarting | `followPath()` is being called inside the active loop |
+| Robot does not move | Verify `followPath()` is called and `follower.update()` runs continuously |
+| Robot reaches the end but stays busy | Check final pose accuracy and tuning before loosening path-completion constraints |
+| Entire path is offset | Physical starting position does not match `setStartingPose()` |
+
+## You are done with this section when
+
+- [ ] The straight path works consistently.
+- [ ] The three-segment turning path works consistently.
+- [ ] You can explain every pose and control point.
+- [ ] You understand that movement geometry and robot heading are independent.
+- [ ] The working paths are committed and pushed.
+
+Continue to [4.5: Build a Second Path with the Pedro Visualizer](../05-visualizer-path/README.md).
+
+END SOURCE FILE: level-4/04-hand-built-path/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-4/05-visualizer-path/README.md
+======================================================================
+
+# 4.5: Build a Path with the Pedro Visualizer
+
+Use the [Pedro Pathing Visualizer](https://visualizer.pedropathing.com/) to design
+a second path, export its Java code, and add it to the Autonomous OpMode from
+Lesson 4.4.
+
+## Learn the Visualizer with one line
+
+Start with a single line so you can learn the tool before designing the complete
+path.
+
+1. Set the **Starting Point** to match the simple path from Lesson 4.4.
+2. Create one line to an endpoint.
+3. Select **Constant** heading.
+4. Use **Play/Pause** to preview it.
+5. Move the endpoint and observe how the preview changes.
+
+- A path with no control points is a `BezierLine`.
+- Adding control points creates a `BezierCurve`.
+- Heading is configured separately for each path.
+- The preview shows the intended path; it does not prove the physical robot can
+  follow it.
+
+## Design the second path
+
+Create one Path Chain named `VisualizerPath`.
+
+Your path must have:
+
+- at least three path segments;
+- at least one straight line;
+- at least one curve;
+- at least one heading change;
+- a route meaningfully different from Lesson 4.4; and
+- enough clearance for the entire robot, not only its center point.
+
+Use **Add Path** to create segments and **Control Points > Add** to create curves.
+Choose Constant or Linear heading for each segment and use Play/Pause to inspect
+the complete motion.
+
+Keep this lesson to one Path Chain. Do not add waits, callbacks, or multiple
+chains yet.
+
+## Preview and save
+
+- [ ] The Starting Point is correct.
+- [ ] Every segment is assigned to `VisualizerPath`.
+- [ ] Segments appear in the correct order.
+- [ ] Heading changes look correct.
+- [ ] The robot remains inside the intended test area.
+- [ ] The preview runs continuously from start to finish.
+
+Use **Save As** to save the `.pp` project file in the Season Repository. This lets
+you reopen and modify the path later.
+
+## Create a second Autonomous OpMode
+
+Copy `FirstPedroAuto.java` from Lesson 4.4 to a new file named
+`VisualizerAuto.java`. Rename the class and annotation:
+
+```java
+@Autonomous(name = "Visualizer Auto", group = "Learning")
+public class VisualizerAuto extends LinearOpMode {
+```
+
+Remove the old `path` field and `buildPath()` method. Keep the follower, starting
+pose, and OpMode lifecycle.
+
+## Export the path
+
+In the Visualizer:
+
+1. Select **Export Path**.
+2. Select **Java Code**.
+3. Select **Class Only**.
+4. Copy the generated `Paths` class.
+5. Paste it inside `VisualizerAuto`, before the class's final closing brace.
+
+Do not use **Full Code**. It generates another OpMode and additional framework
+code that you do not need.
+
+## Connect the generated path
+
+Add the generated paths field:
+
+```java
+private Paths paths;
+```
+
+Update `runOpMode()` to build and follow the exported Path Chain:
+
+```java
+@Override
+public void runOpMode() {
+    follower = Constants.createFollower(hardwareMap);
+
+    // Builds the PathChains exported from the Visualizer.
+    paths = new Paths(follower);
+
+    // Must match the Visualizer Starting Point and physical placement.
+    follower.setStartingPose(startPose);
+
+    telemetry.addLine("Ready");
+    telemetry.update();
+
+    waitForStart();
+
+    if (isStopRequested()) {
+        return;
+    }
+
+    // Use the exact PathChain name generated by the Visualizer.
+    follower.followPath(paths.VisualizerPath);
+
+    while (opModeIsActive() && follower.isBusy()) {
+        follower.update();
+
+        telemetry.addData("x", follower.getPose().getX());
+        telemetry.addData("y", follower.getPose().getY());
+        telemetry.addData("heading", follower.getPose().getHeading());
+        telemetry.update();
+    }
+}
+```
+
+Use Android Studio to add the required imports. Confirm that the generated field
+name matches `VisualizerPath` exactly, including capitalization.
+
+## Test the exported path
+
+- [ ] `Visualizer Auto` appears on the Driver Station.
+- [ ] The physical starting position matches the Visualizer Starting Point.
+- [ ] The robot follows the same general geometry shown in the preview.
+- [ ] Heading changes occur on the expected segments.
+- [ ] The robot maintains safe clearance.
+- [ ] The path works repeatedly.
+- [ ] Driver Station Stop works during the path.
+- [ ] The original Lesson 4.4 Auto still works.
+
+## Troubleshooting
+
+| Symptom | First things to check |
+|---|---|
+| Generated code does not compile | Use Class Only instead of Full Code, then resolve the generated imports |
+| Generated Path Chain is missing | Confirm every path is assigned to the intended chain before exporting |
+| Chain name is not recognized | Use the exact generated Java name, including capitalization |
+| Robot follows the old path | Confirm `followPath()` references the generated chain |
+| Entire path is shifted | Visualizer Starting Point, `setStartingPose()`, and physical placement do not match |
+| Path is mirrored or rotated | Check the Visualizer field orientation and Pedro coordinate system |
+| Heading is wrong | Check each segment's heading mode and start/end heading |
+| Curve differs from the preview | Check localization, tuning, wheel slip, and control-point placement |
+| Robot stops between segments | Confirm the segments belong to one Path Chain and are ordered correctly |
+| Changes are missing on the robot | Save, export again, and replace the older generated `Paths` class |
+| Path project is lost | Save and commit the `.pp` file instead of relying on the browser session |
+| Preview clears an obstacle but the robot does not | Verify robot dimensions and leave additional physical clearance |
+
+## You are done with this section when
+
+- [ ] The `.pp` project file is saved in the Season Repository.
+- [ ] The path contains lines, a curve, and a heading change.
+- [ ] The Class Only export is integrated into `VisualizerAuto`.
+- [ ] The robot's path reasonably matches the preview.
+- [ ] Both the hand-built and Visualizer Autos remain available.
+- [ ] You can explain the generated `PathChain`.
+- [ ] Changes are committed and pushed.
+
+Continue to [4.6: Review and Release Pedro Pathing](../06-review-and-release/README.md).
+
+END SOURCE FILE: level-4/05-visualizer-path/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-4/06-review-and-release/README.md
+======================================================================
+
+# 4.6: Merge Pedro Pathing into Main
+
+Finish Level 4 by submitting `feature/pedro-pathing` for coach review. The coach
+will merge the code into `main` and create the `v0.2` milestone tag.
+
+## Before you open the pull request
+
+- [ ] All Level 4 changes are committed and pushed.
+- [ ] There are no uncommitted changes.
+- [ ] The project builds.
+- [ ] TeleOp still works.
+- [ ] `First Pedro Auto` works.
+- [ ] `Visualizer Auto` works.
+
+## Open the pull request
+
+Create the pull request in GitHub:
+
+- **Base:** `main`
+- **Compare:** `feature/pedro-pathing`
+- **Title:** `Add Pedro Pathing autonomous motion`
+
+In the description, state that:
+
+- Pedro Pathing was installed and tuned;
+- localization works;
+- the hand-built Auto works;
+- the Visualizer Auto works;
+- TeleOp still works; and
+- any known limitations are listed.
+
+Request review from the coach. If changes are requested, commit and push them to
+the same feature branch so the pull request updates automatically.
+
+## After coach review
+
+The coach will merge the pull request in GitHub, delete the remote feature branch,
+and create the `v0.2` tag.
+
+After the merge, use Android Studio to update your local `main` branch. Build and
+deploy from `main`, then run a quick final check of TeleOp and both Autonomous
+OpModes.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Pull request contains unrelated files | Confirm the base is `main` and compare branch is `feature/pedro-pathing` |
+| Pull request has merge conflicts | Update the feature branch from `main`, resolve the conflicts with the coach, and retest |
+| Code worked before merging but not afterward | Confirm local `main` contains the merged changes, then rebuild and deploy |
+| Autonomous OpMode is missing | Confirm its Java file was merged, then rebuild and deploy |
+| Feature branch was deleted before the work was merged | Stop and ask the coach to help recover the branch or commits |
+
+## You are done with Level 4 when
+
+- [ ] The pull request is approved and merged.
+- [ ] Local `main` is updated.
+- [ ] The project builds from `main`.
+- [ ] TeleOp and both Autos work from `main`.
+- [ ] The coach created the `v0.2` tag.
+- [ ] The feature branch is deleted.
+
+Return to the [Level 4 checkpoint](../../levels/04-autonomous-motion.md#your-next-checkpoint).
+
+END SOURCE FILE: level-4/06-review-and-release/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-5/01-intake-contract/README.md
+======================================================================
+
+# 5.1: Plan the Intake Contract
+
+Add the first mechanism to the Season Repository only after the drivetrain and
+Pedro Pathing milestones work. Plan ownership, safety, controls, and verification
+before writing hardware code.
+
+## Your mission
+
+| | |
+|---|---|
+| **Time** | 60–90 minutes |
+| **FTC focus** | intake requirements, states, hardware and control contract |
+| **Git focus** | `feature/intake-subsystem`, reviewed plan before code |
+| **AI tutor** | expose ambiguous rules and unsafe outputs |
+
+Start from the latest reviewed integration branch and create:
+
+```text
+feature/intake-subsystem
+```
+
+## Inspect and record the hardware
+
+With a coach, record the motor or servo type, port, Driver Station name, direction,
+safe power, current limit when available, physical hazards, and emergency-stop
+procedure. Secure or isolate the mechanism for its first powered test.
+
+## Define the behavior
+
+The intake must support three clear operations:
+
+| Operation | Driver request | Output | State | Stop condition |
+|---|---|---:|---|---|
+| Start intake | | | `INTAKING` | |
+| Reverse/eject | | | `REVERSING` | |
+| Stop | | `0.0` | `STOPPED` | immediate |
+
+Decide what happens when both direction buttons are pressed. Choose and document a
+safe rule; do not let statement order decide accidentally.
+
+Plan these boundaries:
+
+```text
+gamepad buttons -> Intake Test OpMode -> IntakeSubsystem -> intake hardware
+```
+
+The subsystem owns hardware, direction, limits, state, and safe outputs. The OpMode
+owns button meaning, lifecycle, and telemetry.
+
+## Review the plan
+
+Update the Season Repository's `docs/architecture.md` with the proposed intake
+ownership and public operations. A coach approves the hardware contract, control
+rule, power limit, and test sequence before implementation.
 
 ## Ask your AI tutor
 
-> Analyze this tuning log without proposing several simultaneous changes. State
-> what the data supports, what remains ambiguous, and one next experiment with a
-> predicted result that would falsify the hypothesis.
+> Review my intake contract without writing code. Find ambiguous button
+> combinations, outputs without owners, missing power or Stop rules, unobservable
+> requirements, and hardware assumptions that need inspection.
 
 ## Check your work
 
-Your PR contains a readable experiment history and the retained constants. Explain
-why faster is not the same as more reliable. Continue to
-[4.6](../06-autonomous-motion-challenge/README.md).
+The feature branch is current and the intake contract is approved. Continue to
+[5.2](../02-intake-subsystem/README.md).
 
 ## Reflect
 
-Which tempting tuning change did the evidence not justify?
+Why should the subsystem own the power limit instead of each OpMode?
 
-END SOURCE FILE: level-4/05-tuning-with-evidence/README.md
+END SOURCE FILE: level-5/01-intake-contract/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-4/06-autonomous-motion-challenge/README.md
+BEGIN SOURCE FILE: level-5/02-intake-subsystem/README.md
 ======================================================================
 
-# 4.6: Autonomous Motion Challenge
+# 5.2: Implement the Intake Subsystem
 
-Create a repeatable `START → TARGET → PARK` routine using drivetrain motion only.
-Mechanism actions belong in Level 5.
+Create the intake subsystem and its hardware implementation using the approved
+contract from 5.1.
+
+## Required structure
+
+Use the course's [Robot Code Architecture](../../docs/robot-code-architecture.md)
+as a reference, then adapt it to the Season Repository's actual package names and
+hardware. Do not paste the example over verified season code.
+
+The subsystem must:
+
+- exclusively own its motor or servo fields;
+- initialize the approved hardware name and direction;
+- apply the reviewed power or position limits;
+- provide domain operations for intake, reverse, and stop;
+- report its current state and applied output for telemetry;
+- start in a safe stopped state;
+- make repeated `stop()` calls safe; and
+- contain no gamepad or OpMode lifecycle logic.
+
+Add the subsystem to `Robot` and include it in the complete shutdown path. Do not
+change the drivetrain or Pedro interfaces to make the intake fit.
+
+## Verify in layers
+
+1. Build before connecting to the robot.
+2. Inspect the diff for the exact approved hardware name and limits.
+3. With output disabled or disconnected when practical, verify initialization and
+   state decisions.
+4. Apply the smallest useful output with the mechanism secured.
+5. Verify start, reverse, stop, and repeated stop independently.
+
+Do not test conflicting buttons yet; button policy belongs in the test OpMode.
+
+## Git checkpoint
+
+Commit and push the subsystem implementation after the layered checks pass. Keep
+this checkpoint separate from the upcoming OpMode when practical.
+
+## Ask your AI tutor
+
+> Review only my intake subsystem. Trace initialization and each public operation
+> to the hardware output, verify clipping and state reporting, find retained-power
+> paths, and confirm no gamepad or lifecycle responsibility leaked into it.
+
+## Check your work
+
+The intake responds safely through public operations and `Robot.stop()` stops it.
+Continue to [5.3](../03-intake-test-opmode/README.md).
+
+## Reflect
+
+Which safety property remains true no matter which OpMode calls the subsystem?
+
+END SOURCE FILE: level-5/02-intake-subsystem/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-5/03-intake-test-opmode/README.md
+======================================================================
+
+# 5.3: Build a Standalone Intake Test OpMode
+
+Create an OpMode that tests the intake by itself before combining it with driving.
 
 ## Requirements
 
-- Named, measured poses and a field drawing agree.
-- Paths are constructed before Start and begun through explicit states.
-- `follower.update()` runs on every active loop.
-- Each transition uses `!follower.isBusy()` or another documented condition plus
-  a separate routine timeout/failsafe.
-- Telemetry reports state, target, pose, error, busy state, elapsed time, and
-  failure reason.
-- Driver Station Stop ends motion from every state.
-- Five trials begin from the same placement and record final error and outcome.
+The test OpMode:
 
-Test state transitions with drivetrain output disabled, then each path alone, then
-the complete routine. Include one safe failure test such as an intentionally short
-routine timeout; do not physically obstruct a moving robot.
+- constructs the current `Robot` or intake through the approved architecture;
+- maps the approved buttons to intake, reverse, and stop;
+- applies the documented both-buttons rule;
+- commands a safe stop when neither direction is requested;
+- reports raw buttons, requested operation, subsystem state, and applied output;
+- contains no inner loop, sleep, or busy wait; and
+- stops the entire robot through the normal lifecycle.
+
+## Predict before running
+
+Complete the expected result before applying power:
+
+| Intake button | Reverse button | Expected state | Expected output |
+|---|---|---|---:|
+| false | false | | |
+| true | false | | |
+| false | true | | |
+| true | true | | |
+
+## Hardware verification
+
+Test at approved power with the drivetrain disabled or wheels safely supported.
+Verify every row, button release, repeated presses, OpMode stop, and Driver Station
+Stop. Record direction and output rather than saying only “it worked.”
+
+Fix discrepancies at the owning layer: button interpretation in the OpMode,
+hardware behavior and limits in the subsystem, and configuration names in the
+Season Repository contract.
+
+## Git checkpoint
+
+Commit and push the standalone test OpMode and evidence after all rows pass.
 
 ## Ask your AI tutor
 
-> Review my motion-only autonomous without editing. Trace every state, path start,
-> completion condition, timeout, telemetry field, and Stop path. Distinguish path
-> definition, localization, tuning, and sequencing risks.
+> Review my standalone intake test without editing. Enumerate all button
+> combinations, compare them with the contract, trace Stop, and identify any test
+> whose observation does not prove the requirement.
 
-## Finish Level 4
+## Check your work
 
-The PR includes drawings, tuning evidence, five-run results, failure evidence, and
-known limitations. Return to the [Level 4 checkpoint](../../levels/04-autonomous-motion.md#your-next-checkpoint).
+The intake works independently and the test evidence identifies the applied state
+and output. Continue to [5.4](../04-drive-and-intake/README.md).
 
 ## Reflect
 
-Which evidence let you classify a failed run without guessing?
+Why is an independent mechanism OpMode useful after integration also works?
 
-END SOURCE FILE: level-4/06-autonomous-motion-challenge/README.md
+END SOURCE FILE: level-5/03-intake-test-opmode/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-5/01-action-contracts/README.md
+BEGIN SOURCE FILE: level-5/04-drive-and-intake/README.md
 ======================================================================
 
-# 5.1: Define Actions Before Coordinating Them
+# 5.4: Drive and Operate the Intake Together
 
-An autonomous action needs more than a method that starts a motor. You must define
-when it may start, what it commands, how completion is observed, how it times out,
-and how it stops.
+Plan and implement one TeleOp loop that updates drivetrain intent and intake intent
+on every pass.
+
+## Nonblocking means cooperative updates
+
+This lesson does not use Java threads, futures, or background workers. Each loop
+iteration performs a small amount of work and returns quickly to the FTC runtime:
+
+```java
+public void loop() {
+    updateDriveFromGamepad();
+    updateIntakeFromGamepad();
+    updateTelemetry();
+}
+```
+
+Neither update waits for the other. The driver experiences them as simultaneous
+because both are refreshed many times per second.
+
+## Plan the integration
+
+Record:
+
+| Concern | Decision |
+|---|---|
+| Driver and operator gamepads | |
+| Intake and reverse buttons | |
+| Conflicting-button behavior | |
+| Precision-drive behavior during intake | |
+| Telemetry needed to isolate each subsystem | |
+| Complete shutdown path | |
+
+Reuse the verified subsystem operations. Do not retrieve the intake motor directly
+from `hardwareMap`, copy motor power into the TeleOp, or bypass drivetrain safety.
+
+## Test the combined loop
+
+1. Verify driving with the intake stopped.
+2. Verify intake with the robot stationary.
+3. Drive forward while starting and stopping intake.
+4. Strafe and rotate while reversing intake.
+5. Release every control and confirm both subsystems stop as designed.
+6. Press Driver Station Stop while both subsystems are powered.
+
+Telemetry must keep updating throughout every combination.
+
+## Git checkpoint
+
+Commit and push the integrated TeleOp and results after all combined checks pass.
+
+## Ask your AI tutor
+
+> Trace one combined loop from both gamepads to drivetrain and intake outputs.
+> Identify blocking work, direct hardware access, duplicate owners, retained
+> outputs, or telemetry that cannot isolate which subsystem failed.
+
+## Check your work
+
+Driving remains responsive while the intake starts, stops, and reverses. Continue
+to [5.5](../05-responsiveness-and-safety/README.md).
+
+## Reflect
+
+What observation proves the intake did not freeze drivetrain updates?
+
+END SOURCE FILE: level-5/04-drive-and-intake/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-5/05-responsiveness-and-safety/README.md
+======================================================================
+
+# 5.5: Prove Responsiveness and Safe Shutdown
+
+Test the integrated TeleOp under transitions and failures that a basic success run
+can miss.
+
+## Responsiveness evidence
+
+Add temporary or permanent telemetry that makes loop progress observable. Record:
+
+| Scenario | Drive evidence | Intake evidence | Stop evidence | Pass? |
+|---|---|---|---|---|
+| Rapid intake start/stop while driving | | | | |
+| Rapid reverse transitions | | | | |
+| Both intake buttons held | | | | |
+| Gamepad disconnect or approved simulation | | | | |
+| OpMode Stop while both run | | | | |
+| Driver Station emergency Stop | | | | |
+
+Do not create failures by jamming the intake or obstructing a moving robot. Use
+released controls, conservative output, simulated decision inputs, or another
+coach-approved safe method.
+
+## Inspect the architecture
+
+Confirm:
+
+- the TeleOp contains no sleep, busy wait, or worker thread;
+- every loop can reach telemetry and lifecycle handling quickly;
+- exactly one subsystem owns each powered output;
+- both subsystems receive a safe command when controls are released; and
+- `Robot.stop()` reaches every powered subsystem.
+
+Remove diagnostic code that changes timing or behavior, but retain useful telemetry
+and the evidence table.
+
+## Ask your AI tutor
+
+> Review my integrated TeleOp and evidence without editing. Identify any path that
+> can retain power, delay another subsystem, skip telemetry, or prevent Stop from
+> reaching both drivetrain and intake.
+
+## Check your work
+
+The matrix passes and known limitations are recorded. Continue to
+[5.6](../06-review-and-release/README.md).
+
+## Reflect
+
+Which transition exposed a problem that steady-state testing would not find?
+
+END SOURCE FILE: level-5/05-responsiveness-and-safety/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-5/06-review-and-release/README.md
+======================================================================
+
+# 5.6: Review and Release the Intake TeleOp
+
+Prepare `feature/intake-subsystem` for coach review, merge it into the protected
+Season Repository integration branch, and mark the `v0.3` milestone.
+
+## Pull-request checklist
+
+Include:
+
+- approved intake hardware and behavior contracts;
+- updated `docs/architecture.md` ownership and shutdown path;
+- subsystem implementation and standalone test OpMode;
+- every button-combination result;
+- integrated drive-and-intake evidence;
+- responsiveness and safe-failure matrix;
+- Driver Station Stop evidence; and
+- known limitations or future sensor/interlock work.
+
+Keep unrelated Pedro tuning, path, or vision changes out of this pull request.
+
+## Coach review and merge
+
+Open the pull request from `feature/intake-subsystem` into the coach-named
+integration branch. Address review comments on the same branch. After approval,
+the coach merges and reruns standalone-intake, drive-only, combined, and Stop
+checks.
+
+The coach then creates the annotated milestone tag:
+
+```text
+v0.3
+```
+
+Use the season-qualified form when required by the
+[Season Repository Workflow](../../docs/season-repository-workflow.md).
+
+## Ask your AI tutor
+
+> Review this intake pull request without editing. Trace every driver request to a
+> subsystem state and hardware output, then trace release and Stop through the
+> complete robot. Identify claims that lack recorded evidence.
+
+## Finish Level 5
+
+Level 5 is complete when standalone intake and integrated TeleOp tests pass on the
+merged integration branch and the coach has created the `v0.3` tag. Return to the
+[Level 5 checkpoint](../../levels/05-nonblocking-robot-operations.md#your-next-checkpoint).
+
+## Reflect
+
+Which architectural boundary made the integration easiest to review?
+
+END SOURCE FILE: level-5/06-review-and-release/README.md
+
+======================================================================
+BEGIN SOURCE FILE: level-6/01-action-contracts/README.md
+======================================================================
+
+# 6.1: Define Actions Before Coordinating Them
+
+An autonomous action needs more than a method that starts a motor. Define when it
+may start, what it commands, how completion is observed, how it times out, and how
+it stops before integrating it with a path.
 
 ## Your mission
 
@@ -6608,18 +9187,24 @@ and how it stops.
 |---|---|
 | **Time** | 60–90 minutes |
 | **FTC focus** | action contract, completion, timeout, cancellation |
-| **Git focus** | requirements before implementation |
+| **Git focus** | `feature/nonblocking-auto`, requirements before code |
 | **AI tutor** | expose missing and unobservable conditions |
 
-Choose one Level 3 subsystem operation. Complete this table:
+Start from the latest Season Repository integration branch and create:
+
+```text
+feature/nonblocking-auto
+```
+
+Choose one verified Level 5 intake operation and complete:
 
 | Action | May start when | Command while active | Success evidence | Timeout | Cancel/stop result |
 |---|---|---|---|---:|---|
 | | | | | | |
 
-Distinguish a command from evidence. A servo's stored target is not proof that the
-mechanism arrived. If there is no sensor, use a conservative, measured time
-allowance and label that limitation honestly.
+Distinguish a command from evidence. A stored target is not proof that a mechanism
+arrived. If there is no sensor, use a conservative measured time allowance and
+label that limitation honestly.
 
 Create hardware-independent tests for action-state decisions where practical.
 Cover not started, running, success, timeout, cancel, and repeated update after a
@@ -6633,33 +9218,33 @@ terminal result.
 
 ## Check your work
 
-The PR contains the table and decision tests. Explain the difference between
-starting, updating, completing, timing out, and cancelling. Continue to
-[5.2](../02-nonblocking-mechanism-actions/README.md).
+The feature branch contains the approved table and decision tests. Explain the
+difference between starting, updating, completing, timing out, and cancelling.
+Continue to [6.2](../02-nonblocking-mechanism-actions/README.md).
 
 ## Reflect
 
 Which completion claim was hardest to make observable?
 
-END SOURCE FILE: level-5/01-action-contracts/README.md
+END SOURCE FILE: level-6/01-action-contracts/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-5/02-nonblocking-mechanism-actions/README.md
+BEGIN SOURCE FILE: level-6/02-nonblocking-mechanism-actions/README.md
 ======================================================================
 
-# 5.2: Make a Mechanism Action Nonblocking
+# 6.2: Make the Intake Action Nonblocking
 
-You will implement the action contract so one quick `update()` advances it during
+Implement the approved action contract so one quick `update()` advances it during
 each outer-loop pass.
 
 Use explicit states such as `IDLE`, `RUNNING`, `SUCCEEDED`, `TIMED_OUT`, and
 `CANCELLED`. A start operation records the target and resets the timer. `update()`
-reads current evidence, commands the output for the current state, and performs at
-most one small step—no sleep, inner waiting loop, or busy wait.
+reads current evidence, commands the current state, and performs at most one small
+step—no sleep, inner waiting loop, busy wait, worker thread, or future.
 
-Every terminal state must apply its documented safe output. Starting an action
-while another is running must follow an explicit rule: reject, replace safely, or
-queue. Do not let accidental call order decide.
+Every terminal state applies its documented safe output. Starting an action while
+another is running follows an explicit rule: reject, replace safely, or queue. Do
+not let accidental call order decide.
 
 ## Layered verification
 
@@ -6681,29 +9266,29 @@ reason.
 
 ## Check your work
 
-The PR includes transition tests and all six hardware results. Continue to
-[5.3](../03-coordinate-with-states/README.md).
+Commit the transition tests and all six hardware results. Continue to
+[6.3](../03-coordinate-with-states/README.md).
 
 ## Reflect
 
 What must one `update()` call deliberately not wait for?
 
-END SOURCE FILE: level-5/02-nonblocking-mechanism-actions/README.md
+END SOURCE FILE: level-6/02-nonblocking-mechanism-actions/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-5/03-coordinate-with-states/README.md
+BEGIN SOURCE FILE: level-6/03-coordinate-with-states/README.md
 ======================================================================
 
-# 5.3: Coordinate Paths and Actions with States
+# 6.3: Coordinate Paths and Actions with States
 
-You will run Pedro Pathing and the mechanism action from the same outer loop.
+Run Pedro Pathing and the intake action from the same outer loop.
 
-## Required loop order
+## Required loop shape
 
 ```java
 while (opModeIsActive()) {
     follower.update();
-    mechanism.update();
+    intakeAction.update();
     updateRoutineState();
     updateTelemetry();
 }
@@ -6721,7 +9306,7 @@ Document each state:
 | | | | | |
 
 If either component fails, record the specific reason, cancel both safely, and
-enter `FAULT`. `COMPLETE` and `FAULT` must remain safe on every later loop.
+enter `FAULT`. `COMPLETE` and `FAULT` remain safe on every later loop.
 
 ## Ask your AI tutor
 
@@ -6731,41 +9316,41 @@ enter `FAULT`. `COMPLETE` and `FAULT` must remain safe on every later loop.
 
 ## Check your work
 
-Demonstrate success, mechanism timeout, routine timeout, and Stop. Telemetry must
-continue changing while either component runs. Continue to
-[5.4](../04-path-callbacks/README.md).
+Demonstrate success, intake timeout, routine timeout, and Stop. Telemetry must
+continue changing while either component runs. Commit the evidence and continue to
+[6.4](../04-path-callbacks/README.md).
 
 ## Reflect
 
 What bug appears when a start state is also used as its waiting state?
 
-END SOURCE FILE: level-5/03-coordinate-with-states/README.md
+END SOURCE FILE: level-6/03-coordinate-with-states/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-5/04-path-callbacks/README.md
+BEGIN SOURCE FILE: level-6/04-path-callbacks/README.md
 ======================================================================
 
-# 5.4: Trigger Actions Along a Path
+# 6.4: Trigger Actions Along a Path
 
 Pedro callbacks can request work while a path is active. Read the pinned version's
 [callback reference](https://pedropathing.com/docs/pathing/reference/callbacks)
-before using the API.
+before using its API.
 
 Start with one parametric callback because it is tied to distance progress rather
-than elapsed time. The callback should request a subsystem action and return
-quickly; it must not wait for that action to finish. Keep `follower.update()` and
-`mechanism.update()` running in the outer loop.
+than elapsed time. The callback requests an intake action and returns quickly; it
+must not wait for the action to finish. Keep `follower.update()` and the action's
+`update()` running in the outer loop.
 
 Predict callback count and order. Report callback-requested state, path busy state,
-mechanism state, pose, and failure reason. Verify:
+intake-action state, pose, and failure reason. Verify:
 
 | Scenario | Evidence |
 |---|---|
 | Normal path | Callback fires once after the expected progress. |
 | Slower repeat | Progress trigger remains spatially meaningful. |
 | Follow the chain again | Reset behavior matches the pinned documentation. |
-| Mechanism still running at path end | Coordinator applies the documented rule. |
-| Stop | Path and mechanism cancel safely. |
+| Action still running at path end | Coordinator applies the documented rule. |
+| Stop | Path and intake cancel safely. |
 
 Temporal callbacks are an optional comparison, not a substitute for spatial or
 sensor evidence; speed changes can make the same time occur at a different pose.
@@ -6778,32 +9363,32 @@ sensor evidence; speed changes can make the same time occur at a different pose.
 
 ## Check your work
 
-The PR includes two-speed evidence and callback-count evidence. Continue to
-[5.5](../05-recovery-and-cancellation/README.md).
+Commit two-speed and callback-count evidence. Continue to
+[6.5](../05-recovery-and-cancellation/README.md).
 
 ## Reflect
 
 Why does a progress trigger remain meaningful when speed changes?
 
-END SOURCE FILE: level-5/04-path-callbacks/README.md
+END SOURCE FILE: level-6/04-path-callbacks/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-5/05-recovery-and-cancellation/README.md
+BEGIN SOURCE FILE: level-6/05-recovery-and-cancellation/README.md
 ======================================================================
 
-# 5.5: Pause, Recover, and Cancel Safely
+# 6.5: Pause, Recover, and Cancel Safely
 
-You will define what happens when an action cannot safely overlap motion or when a
-component fails.
+Define what happens when an action cannot safely overlap motion or when a component
+fails.
 
-Use the pinned Pedro documentation for `pausePathFollowing()` and
-`resumePathFollowing()`. Pause only for a documented action requirement. While
-paused, continue calling both update methods and telemetry. Resume only after
-observable success; timeout enters `FAULT` instead.
+Use the pinned Pedro documentation for pausing and resuming path following. Pause
+only for a documented action requirement. While paused, continue calling both
+update methods and telemetry. Resume only after observable success; timeout enters
+`FAULT` instead.
 
 Create a failure policy table:
 
-| Event | Drive result | Mechanism result | Next state | Operator evidence |
+| Event | Drive result | Intake result | Next state | Operator evidence |
 |---|---|---|---|---|
 | Action timeout | | | | |
 | Routine timeout | | | | |
@@ -6812,7 +9397,7 @@ Create a failure policy table:
 | Approved retry | | | | |
 
 Do not test recovery by physically jamming or obstructing a moving mechanism.
-Inject a safe short timeout or simulated decision input approved by a mentor.
+Inject a safe short timeout or simulated decision input approved by a coach.
 
 ## Ask your AI tutor
 
@@ -6824,74 +9409,75 @@ Inject a safe short timeout or simulated decision input approved by a mentor.
 
 Demonstrate pause/resume success, timeout without resume, cancellation, and a
 reviewed retry if the team permits one. Continue to
-[5.6](../06-final-autonomous-challenge/README.md).
+[6.6](../06-nonblocking-auto-release/README.md).
 
 ## Reflect
 
 What must be re-established before retry is safer than remaining in `FAULT`?
 
-END SOURCE FILE: level-5/05-recovery-and-cancellation/README.md
+END SOURCE FILE: level-6/05-recovery-and-cancellation/README.md
 
 ======================================================================
-BEGIN SOURCE FILE: level-5/06-final-autonomous-challenge/README.md
+BEGIN SOURCE FILE: level-6/06-nonblocking-auto-release/README.md
 ======================================================================
 
-# 5.6: Coordinated Autonomous Challenge
+# 6.6: Complete and Release a Nonblocking Autonomous
 
-Build a routine that drives, performs one acquire-or-score action, responds to a
-failure, and parks. Use the same subsystem operations proven in TeleOp.
+Build a routine that drives, performs one intake action, responds to a failure, and
+parks. Use only the drivetrain and intake operations independently verified in
+earlier levels.
 
 ## Required behavior
 
-- Paths, poses, and mechanism actions work independently before integration.
-- One outer loop updates follower, every active subsystem, coordination, and
-  telemetry.
+- Paths, poses, and intake actions work independently before integration.
+- One outer loop updates the follower, action, coordinator, and telemetry.
 - Every action has start, update, completion, timeout, and cancel behavior.
 - Every state defines outputs, success, failure, and maximum duration.
-- Safety/interlock decisions outrank scoring progress.
-- `COMPLETE`, `FAULT`, routine timeout, and Driver Station Stop leave all powered
-  outputs safe.
-- Telemetry identifies routine state, path, pose, busy state, action state,
-  target, observed evidence, elapsed times, and failure reason.
+- Safety and interlock decisions outrank autonomous progress.
+- `COMPLETE`, `FAULT`, routine timeout, and Stop leave all outputs safe.
 
 ## Demonstration matrix
 
 | Run | Required result |
 |---|---|
-| Normal | Drive, act, and park successfully. |
+| Normal | Drive, run the intake action, and park successfully. |
 | Delayed action | Updates continue and the routine waits or pauses as designed. |
 | Action failure | Specific fault is reported and outputs become safe. |
 | Routine timeout | Remaining work is cancelled and outputs become safe. |
-| Stop in path | Drive and mechanism stop. |
-| Stop during action | Mechanism and drive stop. |
+| Stop in path | Drive and intake stop. |
+| Stop during action | Intake and drive stop. |
 | Five repeated normal runs | Outcomes and final-pose error are recorded. |
 
-Integrate through reviewed interfaces. Keep season coordinates and tuned constants
-easy to find. Do not “fix” an integration failure by bypassing a subsystem limit or
-weakening a test.
+## Review and milestone
+
+Push `feature/nonblocking-auto` and open a pull request into the coach-named
+integration branch. Include action/state tables, tests, the demonstration matrix,
+known limitations, and the complete Stop path. After review and merge, the coach
+reruns the critical checks and creates the annotated tag:
+
+```text
+v0.4
+```
+
+Use the season-qualified form when required by the
+[Season Repository Workflow](../../docs/season-repository-workflow.md).
 
 ## Ask your AI tutor
 
-> Review my final autonomous against this matrix without editing. Trace one normal
-> run and every failure run, identify commands without completion evidence, and
-> name the exact telemetry and test evidence needed for each claim.
+> Review my final autonomous without editing. Trace one normal run and every
+> failure run, identify commands without completion evidence, and name the exact
+> telemetry and test evidence needed for each claim.
 
-## Finish Level 5
+## Finish Level 6
 
-The PR includes the state/action tables, five-run data, failure evidence, partner
-review, and known limitations. Explain one full trace:
-
-```text
-autonomous condition → coordinator → subsystem action → hardware command
-```
-
-Return to the [Level 5 checkpoint](../../levels/05-coordinated-autonomous.md#your-final-checkpoint).
+The reviewed change is merged, the matrix passes, and the coach has created the
+`v0.4` tag. Return to the [Level 6 checkpoint](../../levels/06-nonblocking-autonomous.md#your-next-checkpoint).
 
 ## Reflect
 
 Which failure test added confidence that a normal success run could not provide?
 
-END SOURCE FILE: level-5/06-final-autonomous-challenge/README.md
+END SOURCE FILE: level-6/06-nonblocking-auto-release/README.md
 
 ======================================================================
 BEGIN SOURCE FILE: FTC-SDK-11.2.1/external/samples/readme.md

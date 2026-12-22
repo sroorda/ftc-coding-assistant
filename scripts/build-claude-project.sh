@@ -18,7 +18,8 @@ curriculum_files=(
   "levels/02-hardware-lab.md"
   "levels/03-robot-systems-and-teleop.md"
   "levels/04-autonomous-motion.md"
-  "levels/05-coordinated-autonomous.md"
+  "levels/05-nonblocking-robot-operations.md"
+  "levels/06-nonblocking-autonomous.md"
   "docs/student-workflow.md"
   "docs/java-compatibility.md"
   "docs/macos-setup.md"
@@ -29,6 +30,7 @@ curriculum_files=(
   "docs/github-and-git-setup.md"
   "docs/hardware-lab-contract.md"
   "docs/robot-code-architecture.md"
+  "docs/season-repository-workflow.md"
   "claude-project/EXTERNAL_RESOURCES.md"
 )
 
@@ -38,7 +40,7 @@ done < <(find "$repo_root/lessons" -type f \( -name 'README.md' -o -name '*.java
 
 while IFS= read -r path; do
   curriculum_files+=("${path#"$repo_root/"}")
-done < <(find "$repo_root/level-2" "$repo_root/level-3" "$repo_root/level-4" "$repo_root/level-5" -type f -name 'README.md' | sort)
+done < <(find "$repo_root/level-2" "$repo_root/level-3" "$repo_root/level-4" "$repo_root/level-5" "$repo_root/level-6" -type f -name 'README.md' | sort)
 
 sdk_files=(
   "readme.md"
@@ -56,6 +58,8 @@ sdk_files=(
 )
 
 mkdir -p "$output_dir"
+temporary_output="$(mktemp "$output_dir/.knowledge.XXXXXX")"
+trap 'rm -f "$temporary_output"' EXIT
 
 append_source() {
   local display_path="$1"
@@ -82,6 +86,13 @@ append_source() {
   echo "Curriculum revision: $(git -C "$repo_root" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   echo "Pinned FTC SDK reference version: 11.2.1"
   echo "This bundle excludes instructor and mentor materials."
+  echo "Level 6 is reference-only work in progress, not released student work."
+  echo "Level 7 is mentor planning only; its planning page is intentionally excluded."
+  echo "Source files below reflect the local working tree, including uncommitted edits."
+  echo
+  echo "SOURCE INDEX"
+  printf '%s\n' "${curriculum_files[@]}"
+  printf 'FTC-SDK-11.2.1/external/samples/%s\n' "${sdk_files[@]}"
 
   for relative_path in "${curriculum_files[@]}"; do
     append_source "$relative_path" "$repo_root/$relative_path"
@@ -90,6 +101,8 @@ append_source() {
   for relative_path in "${sdk_files[@]}"; do
     append_source "FTC-SDK-11.2.1/external/samples/$relative_path" "$sdk_samples/$relative_path"
   done
-} > "$output_file"
+} > "$temporary_output"
+
+mv "$temporary_output" "$output_file"
 
 echo "Built $output_file"
