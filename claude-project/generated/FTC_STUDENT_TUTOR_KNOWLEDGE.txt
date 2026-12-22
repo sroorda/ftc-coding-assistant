@@ -1,6 +1,6 @@
 FTC JAVA STUDENT TUTOR — CURRICULUM AND CURATED REFERENCES
 
-Curriculum revision: 3c5dadf
+Curriculum revision: 5df887a
 Pinned FTC SDK reference version: 11.2.1
 This bundle excludes instructor and mentor materials.
 Level 6 is reference-only work in progress, not released student work.
@@ -113,7 +113,7 @@ try your own changes, read the results, and explain what you learned.
 | Level | What you will learn | Availability |
 |---|---|---|
 | [1 — Java Foundations](levels/01-java-foundations.md) | write and test robot-like Java without hardware | **Ready now** |
-| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely control motors, servos, and sensors | Coming later |
+| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely control motors, servos, and sensors | Draft for validation |
 | [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | build the drivetrain framework in the Season Repository | Draft for validation |
 | [4 — Autonomous Motion](levels/04-autonomous-motion.md) | install, tune, and use Pedro Pathing | Draft for validation |
 | [5 — Nonblocking Robot Operations](levels/05-nonblocking-robot-operations.md) | operate a verified intake while driving | Draft for validation |
@@ -122,9 +122,8 @@ try your own changes, read the results, and explain what you learned.
 
 The [Program Roadmap](PROGRAM_ROADMAP.md) shows how the levels fit together.
 
-> **Levels 3–5 are work in progress. Do not attempt them yet.** Levels 6–7 remain
-> outside the student navigation. All require mentor review and validation on the
-> team's current robot before student use.
+> **Levels 2–5 run on real hardware.** Complete the safety and "Before you start"
+> checks on your own robot. Level 6 is still being tested, and Level 7 is planned.
 
 Beginning with Lesson 3.7, students need access to the team's Season Repository.
 The course repository continues to provide instructions; all later robot-code work
@@ -307,7 +306,7 @@ finished solution.
 | Level | Your challenge | Status |
 |---|---|---|
 | [1 — Java Foundations](levels/01-java-foundations.md) | write, test, debug, and explain robot-like Java | **Ready now** |
-| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely command and observe one device at a time | Coming later |
+| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely command and observe one device at a time | Draft for hardware validation |
 | [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | build drive, plan the architecture, and deliver the Season Repository drivetrain framework | Published draft for robot validation |
 | [4 — Autonomous Motion](levels/04-autonomous-motion.md) | install and tune Pedro Pathing, then deliver two repeatable paths | Draft for robot/version validation |
 | [5 — Nonblocking Robot Operations](levels/05-nonblocking-robot-operations.md) | add an intake and operate it while driving | Draft for mechanism validation |
@@ -350,7 +349,7 @@ workflow. That gives you a fast place to experiment while you learn the language
 Beginning with Lesson 3.7, all implementation work happens in the team's Season
 Repository:
 
-| Milestone | Feature branch | Tag after coach-reviewed merge |
+| Milestone | Feature branch | Tag after teammate-reviewed merge |
 |---|---|---|
 | Drivetrain framework | `feature/drive-subsystem` | `v0.1` |
 | Pedro Pathing | `feature/pedro-pathing` | `v0.2` |
@@ -450,10 +449,9 @@ BEGIN SOURCE FILE: levels/02-hardware-lab.md
 
 # Level 2 Learning Path — Hardware Lab
 
-> **Draft for hardware validation:** The eight lessons are available for review,
-> but their device types, configuration names, safe ranges, sensor polarity, and
-> expected behavior must be verified on the physical test bench before students
-> use them independently.
+> **Before you start:** This level is still a draft. Before each lesson, verify the
+> device type, configuration name, safe range, sensor polarity, and expected behavior
+> on your own test bench.
 
 In Level 2, your Java code will leave the laptop and control real FTC hardware for
 the first time. You will work with one device at a time so you can clearly connect
@@ -514,10 +512,10 @@ BEGIN SOURCE FILE: levels/03-robot-systems-and-teleop.md
 
 # Level 3 Learning Path — Robot Systems and TeleOp
 
-> **Published draft for robot validation:** Mentors must verify the team's current
-> FTC SDK, robot configuration, Control Hub orientation, training-power limits,
-> safety procedure, Season Repository access, and integration branch before
-> students operate the robot independently.
+> **Before you start:** This level is still a draft. On your own robot, verify the
+> FTC SDK version, robot configuration, Control Hub orientation, training-power
+> limit, and Stop procedure. Before Lesson 3.7, confirm your Season Repository access
+> and integration branch.
 
 In Level 3, you will combine the devices tested in Level 2 into a responsive
 TeleOp robot. The first six lessons use short sections of a mecanum-drive video:
@@ -525,7 +523,7 @@ watch one idea, pause, enter and explain the code, and test it before continuing
 You will not watch the entire video and then try to recreate it from memory.
 
 The last two lessons move the verified drivetrain into the team's Season Repository.
-Students review the architecture, plan the smallest useful framework with a coach,
+Students review the architecture, plan the smallest useful framework with a teammate,
 implement a drivetrain subsystem, and deliver it through a reviewed pull request.
 The merged result becomes the `v0.1` season-code milestone.
 
@@ -565,7 +563,7 @@ input through the system.
 - [3.7: Plan the architecture and enter the Season Repository](../level-3/07-architecture-and-season-repository/README.md)
   after verifying access, build, and the unchanged TeleOp baseline.
 - [3.8: Deliver the drivetrain framework](../level-3/08-drive-subsystem-delivery/README.md)
-  through a coach-reviewed pull request and the `v0.1` milestone.
+  through a teammate-reviewed pull request and the `v0.1` milestone.
 
 ## Source examples
 
@@ -597,9 +595,9 @@ BEGIN SOURCE FILE: levels/04-autonomous-motion.md
 
 # Level 4 Learning Path — Autonomous Motion with Pedro Pathing
 
-> **WORK IN PROGRESS — DO NOT ATTEMPT THESE LESSONS YET.** Mentors must pin the
-> Pedro Pathing version and validate its installation, localizer, constants, power
-> limits, and test area. APIs and tuning guidance can change between versions.
+> **Before you start:** Record your Pedro Pathing version and follow the docs for
+> that version. Use your own robot's localizer, constants, and power limits, never
+> values copied from another robot. Clear the test area before every run.
 
 In Level 4, you will install a pinned Pedro Pathing version into the Season
 Repository, preserve the working TeleOp, make localization trustworthy, tune with
@@ -644,9 +642,9 @@ BEGIN SOURCE FILE: levels/05-nonblocking-robot-operations.md
 
 # Level 5 Learning Path — Nonblocking Robot Operations
 
-> **WORK IN PROGRESS — DO NOT ATTEMPT THESE LESSONS YET.** Mentors must validate
-> the intake hardware, power and direction, gamepad contract, isolated test OpMode,
-> combined TeleOp, and Stop behavior on the current robot.
+> **Before you start:** Write down your intake's motor, direction, and power limit.
+> Test the intake by itself first, and confirm that Stop works before you drive and
+> run it together.
 
 In Level 5, you will add the intake as a subsystem, verify it independently, and
 operate it while driving without freezing either behavior. Work happens in the
@@ -782,11 +780,16 @@ Before accepting advice, ask:
 An assistant can produce confident, compilable, incorrect code. Verification is a
 programming skill, not a final checkbox.
 
-## Stop and get an adult mentor
+## Stop and check first
 
-Stop and ask a mentor before changing robot hardware configuration, deploying to a
-device, moving an actuator, modifying credentials, pushing shared branches, or
-running a command you cannot explain.
+You can work independently. Before you deploy code or move hardware, predict the
+motion, check the power and limits, clear the area, and keep Stop within reach.
+Record the current value before changing a robot configuration or credential. Review
+the diff before pushing to a shared branch. Do not run a command you cannot explain.
+
+If the robot moves unexpectedly, press Stop, turn off the main power, and find the
+cause before running it again. If someone is hurt, or a battery or wire is damaged,
+hot, or smoking, move away and get an adult immediately.
 
 END SOURCE FILE: docs/student-workflow.md
 
@@ -1854,7 +1857,7 @@ team's Season Repository contains the robot code students change and deploy.
 
 ## Choose one integration model
 
-The coach names the target before students create branches:
+The team names the target before students create branches:
 
 | Repository model | Pull-request target | Milestone tags |
 |---|---|---|
@@ -1862,7 +1865,7 @@ The coach names the target before students create branches:
 | One long-lived repository containing several seasons | `season/YYYY-YYYY` | `YYYY-YYYY-v0.1`, `YYYY-YYYY-v0.2`, ... |
 
 Do not use `master`, `main`, and “season branch” interchangeably. The pull-request
-target is the protected branch explicitly named by the coach.
+target is the protected branch explicitly named by the team.
 
 ## Student access gate
 
@@ -1889,8 +1892,8 @@ integration branch
        -> focused commits
        -> push
        -> pull request
-       -> coach review
-       -> coach merge
+       -> teammate review
+       -> reviewer merge
        -> integration verification
        -> annotated milestone tag
 ```
@@ -1924,9 +1927,9 @@ Every student pull request includes:
 Students update the same pull request when review finds a problem. They do not open
 a replacement pull request for each correction and do not merge their own work.
 
-## Coach repository controls
+## Repository setup
 
-Before student access, the coach should:
+Before student access, the repository owner should:
 
 - protect the integration branch from direct pushes and force pushes;
 - require at least one accountable review;
@@ -1937,7 +1940,7 @@ Before student access, the coach should:
   and
 - keep `docs/architecture.md` current with the actual robot contract.
 
-The coach creates the milestone tag only after the merged integration commit passes
+The reviewer creates the milestone tag only after the merged integration commit passes
 the relevant regression and hardware checks.
 
 END SOURCE FILE: docs/season-repository-workflow.md
@@ -2003,9 +2006,10 @@ Primary documentation:
 - [Path callbacks](https://pedropathing.com/docs/pathing/reference/callbacks)
 
 Pedro requires Android Studio, an omnidirectional drivetrain, localization, and
-robot-specific tuning. Levels 4 and 6 use Pedro and remain work in progress until a
-mentor pins its version and validates the procedures on the current robot. Level 5
-covers nonblocking intake and TeleOp and also requires robot validation. Never infer that a
+robot-specific tuning. Levels 4 and 6 use Pedro. Before Level 4, students record
+their installed version and check its procedures on their own robot. Level 6 is still
+being tested and is not released. Level 5 covers nonblocking intake and TeleOp and
+also needs checks on the team's own robot. Never infer that a
 current website example matches the team's installed version without checking.
 
 ## Brogan Pratt video supplements
@@ -6458,7 +6462,7 @@ feature/<your-name>/level-3-mecanum
 ```
 
 Do not power the drivetrain in this lesson. Put the robot on a stable cart or
-stand, turn it off, and confirm that a mentor has approved the Level 3 test area.
+stand, turn it off, and choose a clear, level test area for Level 3.
 
 Record the real robot contract. Do not copy names or directions from the video:
 
@@ -6521,7 +6525,7 @@ The drive methods will use these names throughout Level 3:
 |---|---|
 | `forward` | move toward field/robot forward |
 | `right` | strafe right |
-| `rotate` | turn counterclockwise |
+| `rotate` | turn clockwise |
 
 FTC gamepad Y values are negative when the left stick is pushed forward, so the
 OpMode will deliberately invert that one input:
@@ -6561,8 +6565,8 @@ Commit only that documentation:
 Document Level 3 robot drive contract
 ```
 
-Do not commit guessed values. Mark an unknown value as **needs mentor
-verification**.
+Do not commit guessed values. Mark an unknown value as **needs verification**, and
+check it on the robot before you use it.
 
 ## Ask your AI tutor
 
@@ -6574,7 +6578,7 @@ verification**.
 
 - [ ] I can point to the physical front of the robot.
 - [ ] The four motor names came from the active Driver Station configuration.
-- [ ] The training-power limit and stop procedure were mentor approved.
+- [ ] I recorded a low training-power limit and can explain how to stop the robot.
 - [ ] I can explain why robot-relative drive is implemented first.
 - [ ] I can explain why field-relative drive needs a heading measurement.
 
@@ -6794,7 +6798,7 @@ With wheels raised:
 | Press **INIT**. | All four configured motors are found; no wheel moves. |
 | Press **PLAY**. | All four wheels indicate forward robot motion. |
 | Press **Stop**. | Every wheel stops immediately. |
-| Disconnect one configured motor in software only during a mentor-led test. | INIT reports the configuration error instead of silently selecting another motor. |
+| In software only, temporarily change one motor's configuration name, then restore it. | INIT reports the configuration error instead of silently selecting another motor. |
 
 If a wheel is wrong, check the contract, wiring, configuration name, motor
 placement, and direction setting—in that order.
@@ -7061,7 +7065,7 @@ By the end of this lesson, you can:
 - explain the contribution of forward, right, and rotation to each wheel;
 - calculate raw wheel powers for a simple command;
 - normalize values without changing their proportions;
-- enforce a mentor-approved training-speed limit; and
+- enforce your recorded training-speed limit; and
 - drive the robot relative to its own front.
 
 ## Get ready
@@ -7100,7 +7104,7 @@ Each input contributes to every wheel:
 |---|---:|---:|---:|---:|
 | Forward | + | + | + | + |
 | Right | + | − | − | + |
-| Counterclockwise rotation | + | − | + | − |
+| Clockwise rotation | + | − | + | − |
 
 These signs assume the motor directions were corrected in `initialize(...)`.
 
@@ -7222,7 +7226,7 @@ Unlike `LinearOpMode`, an iterative `OpMode` separates `init()`, repeated
 
 ### Stage 2 — Floor test
 
-After a mentor approves Stage 1, clear the floor and drive at the training limit:
+After every Stage 1 check passes, clear the floor and drive at the training limit:
 
 | Input | Verify |
 |---|---|
@@ -7932,11 +7936,11 @@ current target branch unchanged, and explain the architecture you plan to add.
 ## 1. Pass the repository-access gate
 
 Follow the [Season Repository Workflow](../../docs/season-repository-workflow.md).
-Show a coach that you can:
+Confirm with a teammate that you can:
 
 - open the repository on GitHub;
 - clone or open the correct local repository;
-- identify the branch named by the coach;
+- identify the integration branch named by the team;
 - pull its current state;
 - build it without changing files;
 
@@ -7950,8 +7954,8 @@ Then read `docs/architecture.md` in the Season Repository. The course page expla
 the general design rules; the Season Repository document records the team's actual
 packages, hardware, names, limits, and decisions.
 
-If the Season Repository does not yet contain `docs/architecture.md`, the coach
-must create or approve its initial version before this lesson continues.
+If the Season Repository does not yet contain `docs/architecture.md`, create
+its initial version and have a teammate review it before this lesson continues.
 
 ## 3. Plan the smallest useful framework
 
@@ -7978,7 +7982,7 @@ Your plan must answer:
 
 Do not add empty packages or speculative abstractions for future mechanisms.
 
-## 4. Review the plan with a coach
+## 4. Review the plan with a teammate
 
 Walk through one complete command path:
 
@@ -7986,8 +7990,8 @@ Walk through one complete command path:
 gamepad input -> TeleOp intent -> DrivetrainSubsystem -> motor commands
 ```
 
-The coach approves the ownership boundaries, public operations, shutdown behavior,
-and test plan.
+Your teammate reviews the ownership boundaries, public operations, shutdown
+behavior, and test plan. Resolve their questions before you start coding.
 
 ## 5. Create the feature branch
 
@@ -8008,7 +8012,7 @@ student branch or from the course repository.
 
 ## Check your work
 
-You are ready for 3.8 when the baseline passes, the coach has approved the plan,
+You are ready for 3.8 when the baseline passes, a teammate has reviewed the plan,
 the decisions are recorded, and `feature/drive-subsystem` is current.
 
 Continue to [3.8](../08-drive-subsystem-delivery/README.md).
@@ -8035,7 +8039,7 @@ TeleOp behavior that passed in 3.7.
 |---|---|
 | **Time** | 2–3 hours plus review |
 | **FTC focus** | drivetrain subsystem, thin TeleOp, complete shutdown |
-| **Git focus** | focused commits, pull request, coach review, release tag |
+| **Git focus** | focused commits, pull request, teammate review, release tag |
 | **AI tutor** | review the change against the approved architecture and evidence |
 
 ## 1. Implement one reviewed slice at a time
@@ -8085,7 +8089,7 @@ or unrelated formatting changes.
 ## 4. Submit the pull request
 
 Open a pull request from `feature/drive-subsystem` into the integration branch
-named by the coach. Include:
+named by the team. Include:
 
 - the approved architecture decision or link;
 - the before-and-after verification table;
@@ -8094,13 +8098,13 @@ named by the coach. Include:
 - known limitations or follow-up work; and
 - confirmation that Stop was tested.
 
-Do not merge your own pull request. Address coach comments on the same feature
+Do not merge your own pull request. Address review comments on the same feature
 branch so the pull request updates in place.
 
 ## 5. Merge and mark the milestone
 
-After approval, the coach merges the pull request and verifies the integration
-branch again. The coach then creates an annotated tag on the merged commit:
+After approval, the reviewer merges the pull request and verifies the integration
+branch again. The reviewer then creates an annotated tag on the merged commit:
 
 ```text
 v0.1
@@ -8118,7 +8122,7 @@ the [Season Repository Workflow](../../docs/season-repository-workflow.md).
 ## Finish Level 3
 
 Level 3 is complete when the reviewed drivetrain framework is merged, the target
-branch passes the baseline checks, and the coach has created the `v0.1` milestone
+branch passes the baseline checks, and the reviewer has created the `v0.1` milestone
 tag. Return to the [Level 3 checkpoint](../../levels/03-robot-systems-and-teleop.md#your-next-checkpoint).
 
 ## Reflect
@@ -8133,7 +8137,7 @@ BEGIN SOURCE FILE: level-4/01-pedro-installation/README.md
 
 # 4.1: Install Pedro Pathing Without Breaking TeleOp
 
-Install the coach-approved Pedro Pathing version into the existing Season
+Install the team's recorded Pedro Pathing version into the existing Season
 Repository, choose one dashboard, and prove that the drivetrain still works before
 beginning tuning.
 
@@ -8720,8 +8724,8 @@ BEGIN SOURCE FILE: level-4/06-review-and-release/README.md
 
 # 4.6: Merge Pedro Pathing into Main
 
-Finish Level 4 by submitting `feature/pedro-pathing` for coach review. The coach
-will merge the code into `main` and create the `v0.2` milestone tag.
+Finish Level 4 by submitting `feature/pedro-pathing` for teammate review. The
+reviewer will merge the code into `main` and create the `v0.2` milestone tag.
 
 ## Before you open the pull request
 
@@ -8749,12 +8753,12 @@ In the description, state that:
 - TeleOp still works; and
 - any known limitations are listed.
 
-Request review from the coach. If changes are requested, commit and push them to
+Request review from a teammate. If changes are requested, commit and push them to
 the same feature branch so the pull request updates automatically.
 
-## After coach review
+## After teammate review
 
-The coach will merge the pull request in GitHub, delete the remote feature branch,
+The reviewer will merge the pull request in GitHub, delete the remote feature branch,
 and create the `v0.2` tag.
 
 After the merge, use Android Studio to update your local `main` branch. Build and
@@ -8766,10 +8770,10 @@ OpModes.
 | Problem | What to check |
 |---|---|
 | Pull request contains unrelated files | Confirm the base is `main` and compare branch is `feature/pedro-pathing` |
-| Pull request has merge conflicts | Update the feature branch from `main`, resolve the conflicts with the coach, and retest |
+| Pull request has merge conflicts | Update the feature branch from `main`, resolve the conflicts with a teammate who knows the code, and retest |
 | Code worked before merging but not afterward | Confirm local `main` contains the merged changes, then rebuild and deploy |
 | Autonomous OpMode is missing | Confirm its Java file was merged, then rebuild and deploy |
-| Feature branch was deleted before the work was merged | Stop and ask the coach to help recover the branch or commits |
+| Feature branch was deleted before the work was merged | Stop and ask an experienced teammate to help recover the branch or commits |
 
 ## You are done with Level 4 when
 
@@ -8777,7 +8781,7 @@ OpModes.
 - [ ] Local `main` is updated.
 - [ ] The project builds from `main`.
 - [ ] TeleOp and both Autos work from `main`.
-- [ ] The coach created the `v0.2` tag.
+- [ ] The reviewer created the `v0.2` tag.
 - [ ] The feature branch is deleted.
 
 Return to the [Level 4 checkpoint](../../levels/04-autonomous-motion.md#your-next-checkpoint).
@@ -8811,7 +8815,7 @@ feature/intake-subsystem
 
 ## Inspect and record the hardware
 
-With a coach, record the motor or servo type, port, Driver Station name, direction,
+With a teammate, record the motor or servo type, port, Driver Station name, direction,
 safe power, current limit when available, physical hazards, and emergency-stop
 procedure. Secure or isolate the mechanism for its first powered test.
 
@@ -8840,7 +8844,7 @@ owns button meaning, lifecycle, and telemetry.
 ## Review the plan
 
 Update the Season Repository's `docs/architecture.md` with the proposed intake
-ownership and public operations. A coach approves the hardware contract, control
+ownership and public operations. A teammate reviews the hardware contract, control
 rule, power limit, and test sequence before implementation.
 
 ## Ask your AI tutor
@@ -9081,7 +9085,7 @@ Add temporary or permanent telemetry that makes loop progress observable. Record
 
 Do not create failures by jamming the intake or obstructing a moving robot. Use
 released controls, conservative output, simulated decision inputs, or another
-coach-approved safe method.
+safe method reviewed by a teammate.
 
 ## Inspect the architecture
 
@@ -9119,7 +9123,7 @@ BEGIN SOURCE FILE: level-5/06-review-and-release/README.md
 
 # 5.6: Review and Release the Intake TeleOp
 
-Prepare `feature/intake-subsystem` for coach review, merge it into the protected
+Prepare `feature/intake-subsystem` for teammate review, merge it into the protected
 Season Repository integration branch, and mark the `v0.3` milestone.
 
 ## Pull-request checklist
@@ -9137,14 +9141,14 @@ Include:
 
 Keep unrelated Pedro tuning, path, or vision changes out of this pull request.
 
-## Coach review and merge
+## Teammate review and merge
 
-Open the pull request from `feature/intake-subsystem` into the coach-named
+Open the pull request from `feature/intake-subsystem` into the team's
 integration branch. Address review comments on the same branch. After approval,
-the coach merges and reruns standalone-intake, drive-only, combined, and Stop
+the reviewer merges and reruns standalone-intake, drive-only, combined, and Stop
 checks.
 
-The coach then creates the annotated milestone tag:
+The reviewer then creates the annotated milestone tag:
 
 ```text
 v0.3
@@ -9162,7 +9166,7 @@ Use the season-qualified form when required by the
 ## Finish Level 5
 
 Level 5 is complete when standalone intake and integrated TeleOp tests pass on the
-merged integration branch and the coach has created the `v0.3` tag. Return to the
+merged integration branch and the reviewer has created the `v0.3` tag. Return to the
 [Level 5 checkpoint](../../levels/05-nonblocking-robot-operations.md#your-next-checkpoint).
 
 ## Reflect
@@ -9397,7 +9401,7 @@ Create a failure policy table:
 | Approved retry | | | | |
 
 Do not test recovery by physically jamming or obstructing a moving mechanism.
-Inject a safe short timeout or simulated decision input approved by a coach.
+Inject a safe short timeout or simulated decision input reviewed by a teammate.
 
 ## Ask your AI tutor
 
@@ -9450,9 +9454,9 @@ earlier levels.
 
 ## Review and milestone
 
-Push `feature/nonblocking-auto` and open a pull request into the coach-named
+Push `feature/nonblocking-auto` and open a pull request into the team's
 integration branch. Include action/state tables, tests, the demonstration matrix,
-known limitations, and the complete Stop path. After review and merge, the coach
+known limitations, and the complete Stop path. After review and merge, the reviewer
 reruns the critical checks and creates the annotated tag:
 
 ```text
@@ -9470,7 +9474,7 @@ Use the season-qualified form when required by the
 
 ## Finish Level 6
 
-The reviewed change is merged, the matrix passes, and the coach has created the
+The reviewed change is merged, the matrix passes, and the reviewer has created the
 `v0.4` tag. Return to the [Level 6 checkpoint](../../levels/06-nonblocking-autonomous.md#your-next-checkpoint).
 
 ## Reflect

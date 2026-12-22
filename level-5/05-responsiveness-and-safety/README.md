@@ -18,7 +18,7 @@ Add temporary or permanent telemetry that makes loop progress observable. Record
 
 Do not create failures by jamming the intake or obstructing a moving robot. Use
 released controls, conservative output, simulated decision inputs, or another
-coach-approved safe method.
+safe method reviewed by a teammate.
 
 ## Inspect the architecture
 

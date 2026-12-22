@@ -1,9 +1,9 @@
 # Level 3 Learning Path — Robot Systems and TeleOp
 
-> **Published draft for robot validation:** Mentors must verify the team's current
-> FTC SDK, robot configuration, Control Hub orientation, training-power limits,
-> safety procedure, Season Repository access, and integration branch before
-> students operate the robot independently.
+> **Before you start:** This level is still a draft. On your own robot, verify the
+> FTC SDK version, robot configuration, Control Hub orientation, training-power
+> limit, and Stop procedure. Before Lesson 3.7, confirm your Season Repository access
+> and integration branch.
 
 In Level 3, you will combine the devices tested in Level 2 into a responsive
 TeleOp robot. The first six lessons use short sections of a mecanum-drive video:
@@ -11,7 +11,7 @@ watch one idea, pause, enter and explain the code, and test it before continuing
 You will not watch the entire video and then try to recreate it from memory.
 
 The last two lessons move the verified drivetrain into the team's Season Repository.
-Students review the architecture, plan the smallest useful framework with a coach,
+Students review the architecture, plan the smallest useful framework with a teammate,
 implement a drivetrain subsystem, and deliver it through a reviewed pull request.
 The merged result becomes the `v0.1` season-code milestone.
 
@@ -51,7 +51,7 @@ input through the system.
 - [3.7: Plan the architecture and enter the Season Repository](../level-3/07-architecture-and-season-repository/README.md)
   after verifying access, build, and the unchanged TeleOp baseline.
 - [3.8: Deliver the drivetrain framework](../level-3/08-drive-subsystem-delivery/README.md)
-  through a coach-reviewed pull request and the `v0.1` milestone.
+  through a teammate-reviewed pull request and the `v0.1` milestone.
 
 ## Source examples
 

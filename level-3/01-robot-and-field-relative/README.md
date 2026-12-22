@@ -36,7 +36,7 @@ feature/<your-name>/level-3-mecanum
 ```
 
 Do not power the drivetrain in this lesson. Put the robot on a stable cart or
-stand, turn it off, and confirm that a mentor has approved the Level 3 test area.
+stand, turn it off, and choose a clear, level test area for Level 3.
 
 Record the real robot contract. Do not copy names or directions from the video:
 
@@ -99,7 +99,7 @@ The drive methods will use these names throughout Level 3:
 |---|---|
 | `forward` | move toward field/robot forward |
 | `right` | strafe right |
-| `rotate` | turn counterclockwise |
+| `rotate` | turn clockwise |
 
 FTC gamepad Y values are negative when the left stick is pushed forward, so the
 OpMode will deliberately invert that one input:
@@ -139,8 +139,8 @@ Commit only that documentation:
 Document Level 3 robot drive contract
 ```
 
-Do not commit guessed values. Mark an unknown value as **needs mentor
-verification**.
+Do not commit guessed values. Mark an unknown value as **needs verification**, and
+check it on the robot before you use it.
 
 ## Ask your AI tutor
 
@@ -152,7 +152,7 @@ verification**.
 
 - [ ] I can point to the physical front of the robot.
 - [ ] The four motor names came from the active Driver Station configuration.
-- [ ] The training-power limit and stop procedure were mentor approved.
+- [ ] I recorded a low training-power limit and can explain how to stop the robot.
 - [ ] I can explain why robot-relative drive is implemented first.
 - [ ] I can explain why field-relative drive needs a heading measurement.
 

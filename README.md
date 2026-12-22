@@ -14,7 +14,7 @@ try your own changes, read the results, and explain what you learned.
 | Level | What you will learn | Availability |
 |---|---|---|
 | [1 — Java Foundations](levels/01-java-foundations.md) | write and test robot-like Java without hardware | **Ready now** |
-| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely control motors, servos, and sensors | Coming later |
+| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely control motors, servos, and sensors | Draft for validation |
 | [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | build the drivetrain framework in the Season Repository | Draft for validation |
 | [4 — Autonomous Motion](levels/04-autonomous-motion.md) | install, tune, and use Pedro Pathing | Draft for validation |
 | [5 — Nonblocking Robot Operations](levels/05-nonblocking-robot-operations.md) | operate a verified intake while driving | Draft for validation |
@@ -23,9 +23,8 @@ try your own changes, read the results, and explain what you learned.
 
 The [Program Roadmap](PROGRAM_ROADMAP.md) shows how the levels fit together.
 
-> **Levels 3–5 are work in progress. Do not attempt them yet.** Levels 6–7 remain
-> outside the student navigation. All require mentor review and validation on the
-> team's current robot before student use.
+> **Levels 2–5 run on real hardware.** Complete the safety and "Before you start"
+> checks on your own robot. Level 6 is still being tested, and Level 7 is planned.
 
 Beginning with Lesson 3.7, students need access to the team's Season Repository.
 The course repository continues to provide instructions; all later robot-code work

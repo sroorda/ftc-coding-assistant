@@ -20,7 +20,7 @@ By the end of this lesson, you can:
 - explain the contribution of forward, right, and rotation to each wheel;
 - calculate raw wheel powers for a simple command;
 - normalize values without changing their proportions;
-- enforce a mentor-approved training-speed limit; and
+- enforce your recorded training-speed limit; and
 - drive the robot relative to its own front.
 
 ## Get ready
@@ -59,7 +59,7 @@ Each input contributes to every wheel:
 |---|---:|---:|---:|---:|
 | Forward | + | + | + | + |
 | Right | + | − | − | + |
-| Counterclockwise rotation | + | − | + | − |
+| Clockwise rotation | + | − | + | − |
 
 These signs assume the motor directions were corrected in `initialize(...)`.
 
@@ -181,7 +181,7 @@ Unlike `LinearOpMode`, an iterative `OpMode` separates `init()`, repeated
 
 ### Stage 2 — Floor test
 
-After a mentor approves Stage 1, clear the floor and drive at the training limit:
+After every Stage 1 check passes, clear the floor and drive at the training limit:
 
 | Input | Verify |
 |---|---|

@@ -27,9 +27,9 @@ earlier levels.
 
 ## Review and milestone
 
-Push `feature/nonblocking-auto` and open a pull request into the coach-named
+Push `feature/nonblocking-auto` and open a pull request into the team's
 integration branch. Include action/state tables, tests, the demonstration matrix,
-known limitations, and the complete Stop path. After review and merge, the coach
+known limitations, and the complete Stop path. After review and merge, the reviewer
 reruns the critical checks and creates the annotated tag:
 
 ```text
@@ -47,7 +47,7 @@ Use the season-qualified form when required by the
 
 ## Finish Level 6
 
-The reviewed change is merged, the matrix passes, and the coach has created the
+The reviewed change is merged, the matrix passes, and the reviewer has created the
 `v0.4` tag. Return to the [Level 6 checkpoint](../../levels/06-nonblocking-autonomous.md#your-next-checkpoint).
 
 ## Reflect

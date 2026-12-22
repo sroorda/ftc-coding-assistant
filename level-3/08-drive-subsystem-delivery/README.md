@@ -9,7 +9,7 @@ TeleOp behavior that passed in 3.7.
 |---|---|
 | **Time** | 2–3 hours plus review |
 | **FTC focus** | drivetrain subsystem, thin TeleOp, complete shutdown |
-| **Git focus** | focused commits, pull request, coach review, release tag |
+| **Git focus** | focused commits, pull request, teammate review, release tag |
 | **AI tutor** | review the change against the approved architecture and evidence |
 
 ## 1. Implement one reviewed slice at a time
@@ -59,7 +59,7 @@ or unrelated formatting changes.
 ## 4. Submit the pull request
 
 Open a pull request from `feature/drive-subsystem` into the integration branch
-named by the coach. Include:
+named by the team. Include:
 
 - the approved architecture decision or link;
 - the before-and-after verification table;
@@ -68,13 +68,13 @@ named by the coach. Include:
 - known limitations or follow-up work; and
 - confirmation that Stop was tested.
 
-Do not merge your own pull request. Address coach comments on the same feature
+Do not merge your own pull request. Address review comments on the same feature
 branch so the pull request updates in place.
 
 ## 5. Merge and mark the milestone
 
-After approval, the coach merges the pull request and verifies the integration
-branch again. The coach then creates an annotated tag on the merged commit:
+After approval, the reviewer merges the pull request and verifies the integration
+branch again. The reviewer then creates an annotated tag on the merged commit:
 
 ```text
 v0.1
@@ -92,7 +92,7 @@ the [Season Repository Workflow](../../docs/season-repository-workflow.md).
 ## Finish Level 3
 
 Level 3 is complete when the reviewed drivetrain framework is merged, the target
-branch passes the baseline checks, and the coach has created the `v0.1` milestone
+branch passes the baseline checks, and the reviewer has created the `v0.1` milestone
 tag. Return to the [Level 3 checkpoint](../../levels/03-robot-systems-and-teleop.md#your-next-checkpoint).
 
 ## Reflect

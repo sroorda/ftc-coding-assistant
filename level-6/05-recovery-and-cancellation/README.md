@@ -19,7 +19,7 @@ Create a failure policy table:
 | Approved retry | | | | |
 
 Do not test recovery by physically jamming or obstructing a moving mechanism.
-Inject a safe short timeout or simulated decision input approved by a coach.
+Inject a safe short timeout or simulated decision input reviewed by a teammate.
 
 ## Ask your AI tutor
 

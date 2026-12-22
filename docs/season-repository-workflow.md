@@ -5,7 +5,7 @@ team's Season Repository contains the robot code students change and deploy.
 
 ## Choose one integration model
 
-The coach names the target before students create branches:
+The team names the target before students create branches:
 
 | Repository model | Pull-request target | Milestone tags |
 |---|---|---|
@@ -13,7 +13,7 @@ The coach names the target before students create branches:
 | One long-lived repository containing several seasons | `season/YYYY-YYYY` | `YYYY-YYYY-v0.1`, `YYYY-YYYY-v0.2`, ... |
 
 Do not use `master`, `main`, and “season branch” interchangeably. The pull-request
-target is the protected branch explicitly named by the coach.
+target is the protected branch explicitly named by the team.
 
 ## Student access gate
 
@@ -40,8 +40,8 @@ integration branch
        -> focused commits
        -> push
        -> pull request
-       -> coach review
-       -> coach merge
+       -> teammate review
+       -> reviewer merge
        -> integration verification
        -> annotated milestone tag
 ```
@@ -75,9 +75,9 @@ Every student pull request includes:
 Students update the same pull request when review finds a problem. They do not open
 a replacement pull request for each correction and do not merge their own work.
 
-## Coach repository controls
+## Repository setup
 
-Before student access, the coach should:
+Before student access, the repository owner should:
 
 - protect the integration branch from direct pushes and force pushes;
 - require at least one accountable review;
@@ -88,5 +88,5 @@ Before student access, the coach should:
   and
 - keep `docs/architecture.md` current with the actual robot contract.
 
-The coach creates the milestone tag only after the merged integration commit passes
+The reviewer creates the milestone tag only after the merged integration commit passes
 the relevant regression and hardware checks.

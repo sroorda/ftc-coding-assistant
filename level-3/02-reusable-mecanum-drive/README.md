@@ -200,7 +200,7 @@ With wheels raised:
 | Press **INIT**. | All four configured motors are found; no wheel moves. |
 | Press **PLAY**. | All four wheels indicate forward robot motion. |
 | Press **Stop**. | Every wheel stops immediately. |
-| Disconnect one configured motor in software only during a mentor-led test. | INIT reports the configuration error instead of silently selecting another motor. |
+| In software only, temporarily change one motor's configuration name, then restore it. | INIT reports the configuration error instead of silently selecting another motor. |
 
 If a wheel is wrong, check the contract, wiring, configuration name, motor
 placement, and direction setting—in that order.

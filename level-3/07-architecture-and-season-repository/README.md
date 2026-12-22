@@ -18,11 +18,11 @@ current target branch unchanged, and explain the architecture you plan to add.
 ## 1. Pass the repository-access gate
 
 Follow the [Season Repository Workflow](../../docs/season-repository-workflow.md).
-Show a coach that you can:
+Confirm with a teammate that you can:
 
 - open the repository on GitHub;
 - clone or open the correct local repository;
-- identify the branch named by the coach;
+- identify the integration branch named by the team;
 - pull its current state;
 - build it without changing files;
 
@@ -36,8 +36,8 @@ Then read `docs/architecture.md` in the Season Repository. The course page expla
 the general design rules; the Season Repository document records the team's actual
 packages, hardware, names, limits, and decisions.
 
-If the Season Repository does not yet contain `docs/architecture.md`, the coach
-must create or approve its initial version before this lesson continues.
+If the Season Repository does not yet contain `docs/architecture.md`, create
+its initial version and have a teammate review it before this lesson continues.
 
 ## 3. Plan the smallest useful framework
 
@@ -64,7 +64,7 @@ Your plan must answer:
 
 Do not add empty packages or speculative abstractions for future mechanisms.
 
-## 4. Review the plan with a coach
+## 4. Review the plan with a teammate
 
 Walk through one complete command path:
 
@@ -72,8 +72,8 @@ Walk through one complete command path:
 gamepad input -> TeleOp intent -> DrivetrainSubsystem -> motor commands
 ```
 
-The coach approves the ownership boundaries, public operations, shutdown behavior,
-and test plan.
+Your teammate reviews the ownership boundaries, public operations, shutdown
+behavior, and test plan. Resolve their questions before you start coding.
 
 ## 5. Create the feature branch
 
@@ -94,7 +94,7 @@ student branch or from the course repository.
 
 ## Check your work
 
-You are ready for 3.8 when the baseline passes, the coach has approved the plan,
+You are ready for 3.8 when the baseline passes, a teammate has reviewed the plan,
 the decisions are recorded, and `feature/drive-subsystem` is current.
 
 Continue to [3.8](../08-drive-subsystem-delivery/README.md).
