@@ -62,8 +62,13 @@ Before accepting advice, ask:
 An assistant can produce confident, compilable, incorrect code. Verification is a
 programming skill, not a final checkbox.
 
-## Stop and get an adult mentor
+## Stop and check first
 
-Stop and ask a mentor before changing robot hardware configuration, deploying to a
-device, moving an actuator, modifying credentials, pushing shared branches, or
-running a command you cannot explain.
+You can work independently. Before you deploy code or move hardware, predict the
+motion, check the power and limits, clear the area, and keep Stop within reach.
+Record the current value before changing a robot configuration or credential. Review
+the diff before pushing to a shared branch. Do not run a command you cannot explain.
+
+If the robot moves unexpectedly, press Stop, turn off the main power, and find the
+cause before running it again. If someone is hurt, or a battery or wire is damaged,
+hot, or smoking, move away and get an adult immediately.

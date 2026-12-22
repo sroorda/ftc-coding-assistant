@@ -9,7 +9,7 @@ finished solution.
 | Level | Your challenge | Status |
 |---|---|---|
 | [1 — Java Foundations](levels/01-java-foundations.md) | write, test, debug, and explain robot-like Java | **Ready now** |
-| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely command and observe one device at a time | Coming later |
+| [2 — Hardware Lab](levels/02-hardware-lab.md) | safely command and observe one device at a time | Draft for hardware validation |
 | [3 — Robot Systems and TeleOp](levels/03-robot-systems-and-teleop.md) | build drive, plan the architecture, and deliver the Season Repository drivetrain framework | Published draft for robot validation |
 | [4 — Autonomous Motion](levels/04-autonomous-motion.md) | install and tune Pedro Pathing, then deliver two repeatable paths | Draft for robot/version validation |
 | [5 — Nonblocking Robot Operations](levels/05-nonblocking-robot-operations.md) | add an intake and operate it while driving | Draft for mechanism validation |
@@ -52,7 +52,7 @@ workflow. That gives you a fast place to experiment while you learn the language
 Beginning with Lesson 3.7, all implementation work happens in the team's Season
 Repository:
 
-| Milestone | Feature branch | Tag after coach-reviewed merge |
+| Milestone | Feature branch | Tag after teammate-reviewed merge |
 |---|---|---|
 | Drivetrain framework | `feature/drive-subsystem` | `v0.1` |
 | Pedro Pathing | `feature/pedro-pathing` | `v0.2` |

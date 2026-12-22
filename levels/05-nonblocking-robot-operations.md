@@ -1,8 +1,8 @@
 # Level 5 Learning Path — Nonblocking Robot Operations
 
-> **WORK IN PROGRESS — DO NOT ATTEMPT THESE LESSONS YET.** Mentors must validate
-> the intake hardware, power and direction, gamepad contract, isolated test OpMode,
-> combined TeleOp, and Stop behavior on the current robot.
+> **Before you start:** Write down your intake's motor, direction, and power limit.
+> Test the intake by itself first, and confirm that Stop works before you drive and
+> run it together.
 
 In Level 5, you will add the intake as a subsystem, verify it independently, and
 operate it while driving without freezing either behavior. Work happens in the

@@ -1,8 +1,8 @@
 # Level 4 Learning Path — Autonomous Motion with Pedro Pathing
 
-> **WORK IN PROGRESS — DO NOT ATTEMPT THESE LESSONS YET.** Mentors must pin the
-> Pedro Pathing version and validate its installation, localizer, constants, power
-> limits, and test area. APIs and tuning guidance can change between versions.
+> **Before you start:** Record your Pedro Pathing version and follow the docs for
+> that version. Use your own robot's localizer, constants, and power limits, never
+> values copied from another robot. Clear the test area before every run.
 
 In Level 4, you will install a pinned Pedro Pathing version into the Season
 Repository, preserve the working TeleOp, make localization trustworthy, tune with

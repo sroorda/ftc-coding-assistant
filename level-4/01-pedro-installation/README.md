@@ -1,6 +1,6 @@
 # 4.1: Install Pedro Pathing Without Breaking TeleOp
 
-Install the coach-approved Pedro Pathing version into the existing Season
+Install the team's recorded Pedro Pathing version into the existing Season
 Repository, choose one dashboard, and prove that the drivetrain still works before
 beginning tuning.
 

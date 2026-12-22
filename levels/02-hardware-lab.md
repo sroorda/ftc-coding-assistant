@@ -1,9 +1,8 @@
 # Level 2 Learning Path — Hardware Lab
 
-> **Draft for hardware validation:** The eight lessons are available for review,
-> but their device types, configuration names, safe ranges, sensor polarity, and
-> expected behavior must be verified on the physical test bench before students
-> use them independently.
+> **Before you start:** This level is still a draft. Before each lesson, verify the
+> device type, configuration name, safe range, sensor polarity, and expected behavior
+> on your own test bench.
 
 In Level 2, your Java code will leave the laptop and control real FTC hardware for
 the first time. You will work with one device at a time so you can clearly connect

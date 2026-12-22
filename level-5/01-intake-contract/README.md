@@ -21,7 +21,7 @@ feature/intake-subsystem
 
 ## Inspect and record the hardware
 
-With a coach, record the motor or servo type, port, Driver Station name, direction,
+With a teammate, record the motor or servo type, port, Driver Station name, direction,
 safe power, current limit when available, physical hazards, and emergency-stop
 procedure. Secure or isolate the mechanism for its first powered test.
 
@@ -50,7 +50,7 @@ owns button meaning, lifecycle, and telemetry.
 ## Review the plan
 
 Update the Season Repository's `docs/architecture.md` with the proposed intake
-ownership and public operations. A coach approves the hardware contract, control
+ownership and public operations. A teammate reviews the hardware contract, control
 rule, power limit, and test sequence before implementation.
 
 ## Ask your AI tutor

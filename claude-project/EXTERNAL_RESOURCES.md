@@ -55,9 +55,10 @@ Primary documentation:
 - [Path callbacks](https://pedropathing.com/docs/pathing/reference/callbacks)
 
 Pedro requires Android Studio, an omnidirectional drivetrain, localization, and
-robot-specific tuning. Levels 4 and 6 use Pedro and remain work in progress until a
-mentor pins its version and validates the procedures on the current robot. Level 5
-covers nonblocking intake and TeleOp and also requires robot validation. Never infer that a
+robot-specific tuning. Levels 4 and 6 use Pedro. Before Level 4, students record
+their installed version and check its procedures on their own robot. Level 6 is still
+being tested and is not released. Level 5 covers nonblocking intake and TeleOp and
+also needs checks on the team's own robot. Never infer that a
 current website example matches the team's installed version without checking.
 
 ## Brogan Pratt video supplements

@@ -1,6 +1,6 @@
 # 5.6: Review and Release the Intake TeleOp
 
-Prepare `feature/intake-subsystem` for coach review, merge it into the protected
+Prepare `feature/intake-subsystem` for teammate review, merge it into the protected
 Season Repository integration branch, and mark the `v0.3` milestone.
 
 ## Pull-request checklist
@@ -18,14 +18,14 @@ Include:
 
 Keep unrelated Pedro tuning, path, or vision changes out of this pull request.
 
-## Coach review and merge
+## Teammate review and merge
 
-Open the pull request from `feature/intake-subsystem` into the coach-named
+Open the pull request from `feature/intake-subsystem` into the team's
 integration branch. Address review comments on the same branch. After approval,
-the coach merges and reruns standalone-intake, drive-only, combined, and Stop
+the reviewer merges and reruns standalone-intake, drive-only, combined, and Stop
 checks.
 
-The coach then creates the annotated milestone tag:
+The reviewer then creates the annotated milestone tag:
 
 ```text
 v0.3
@@ -43,7 +43,7 @@ Use the season-qualified form when required by the
 ## Finish Level 5
 
 Level 5 is complete when standalone intake and integrated TeleOp tests pass on the
-merged integration branch and the coach has created the `v0.3` tag. Return to the
+merged integration branch and the reviewer has created the `v0.3` tag. Return to the
 [Level 5 checkpoint](../../levels/05-nonblocking-robot-operations.md#your-next-checkpoint).
 
 ## Reflect
