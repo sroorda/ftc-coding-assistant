@@ -34,7 +34,7 @@ and milestone tags belong in the Season Repository.
 
 The AI coding assistant is your tutor, not your driver. Use it to ask for an
 explanation, a small hint, a review, or a test idea. You still make the change and
-decide whether the result is correct.
+decide whether the result is correct. [Start the AI tutor](docs/start-ai-tutor.md).
 
 Every lesson follows the same rhythm:
 
