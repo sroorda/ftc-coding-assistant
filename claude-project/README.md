@@ -39,19 +39,24 @@ Each student's chats remain separate. Updates to Project instructions and knowle
 apply to new conversations; start a new chat when validating a new curriculum
 release.
 
-## Build the shared skill
+## Build the skill, plugin, and tutor page
 
-The skill packages the same tutor rules and lessons for any AI tool that supports
-the Agent Skills format. It replaces the retired ChatGPT GPT. From the repository
-root, run:
+These packages use the same tutor rules and lessons. They replace the retired ChatGPT
+GPT. From the repository root, run:
 
 ```text
 python3 scripts/build-skill.py
 ```
 
-This writes `build/ftc-java-tutor.zip`. Do not edit the built files. Change the
-lessons, `STUDENT_TUTOR_INSTRUCTIONS.md`, or `tutor-skill/SKILL.template.md`, then
-rebuild. Follow each AI provider's age and account rules before giving it to students.
+| Output | Use |
+|---|---|
+| `AI_TUTOR.md` | Web page opened by the prompt in `docs/start-ai-tutor.md`. Commit it. |
+| `build/ftc-java-tutor-plugin.zip` | Plugin for Claude and ChatGPT. Attach it to a GitHub release. |
+| `build/ftc-java-tutor.zip` | Skill for other tools that support the Agent Skills format. |
+
+Do not edit the built files. Change the lessons, `STUDENT_TUTOR_INSTRUCTIONS.md`, or
+the templates in `tutor-skill/`, then rebuild. Raise `VERSION` in the script for each
+plugin release. Follow each AI provider's age and account rules.
 
 ## Acceptance prompts
 

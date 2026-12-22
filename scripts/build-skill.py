@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Build the shared FTC tutor skill (Agent Skills format) from the course files.
+"""Build every FTC tutor package from the course files.
 
 Usage: python3 scripts/build-skill.py
 Needs the ftc-hardware-lab repository checked out next to this one.
-Writes build/ftc-java-tutor/ and build/ftc-java-tutor.zip.
+Writes:
+  build/ftc-java-tutor.zip         skill for tools that support Agent Skills
+  build/ftc-java-tutor-plugin.zip  the same skill as a Claude and ChatGPT plugin
+  AI_TUTOR.md                      web page opened by the copy-and-paste prompt
 """
+import json
 import posixpath
 import re
 import shutil
@@ -13,10 +17,13 @@ import zipfile
 from pathlib import Path
 
 NAME = "ftc-java-tutor"
+VERSION = "0.1.0"  # raise this for every plugin release
 ROOT = Path(__file__).resolve().parent.parent
 SDK = (ROOT.parent / "ftc-hardware-lab/FtcRobotController/src/main/java/org"
        "/firstinspires/ftc/robotcontroller/external/samples")
-URL = "https://github.com/sroorda/ftc-coding-assistant/blob/main/"
+REPO = "https://github.com/sroorda/ftc-coding-assistant"
+URL = REPO + "/blob/main/"
+RAW = "https://raw.githubusercontent.com/sroorda/ftc-coding-assistant/main/"
 OUT = ROOT / "build" / NAME
 
 LEVELS = {
@@ -75,11 +82,43 @@ def write(name, source, body, note=""):
                                           encoding="utf-8")
 
 
+def make_zip(archive, files):
+    """Write {name in zip: bytes}, readable on every platform."""
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
+        for name, data in sorted(files.items()):
+            info = zipfile.ZipInfo(name)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            bundle.writestr(info, data)
+    print(f"Built {archive} ({len(files)} files, {archive.stat().st_size // 1024} KB)")
+
+
+def build_plugin(skill_files):
+    manifest = {
+        "name": NAME,
+        "version": VERSION,
+        "description": "Patient Java tutor for high-school FIRST Tech Challenge teams, "
+                       "with lessons from first program to autonomous.",
+        "author": {"name": "Stephan Roorda"},
+        "homepage": REPO,
+        "repository": REPO,
+    }
+    openai = dict(manifest, skills="./skills/")
+    files = {f"skills/{name}": data for name, data in skill_files.items()}
+    files[".claude-plugin/plugin.json"] = json.dumps(manifest, indent=2).encode()
+    files[".codex-plugin/plugin.json"] = json.dumps(openai, indent=2).encode()
+    files["README.md"] = (
+        f"# FTC Java Tutor\n\n{manifest['description']}\n\n"
+        "After installing, start a new chat and ask about a lesson, such as "
+        f"\"Help me with Lesson 1.3.\"\n\nCourse and updates: {REPO}\n").encode()
+    make_zip(OUT.parent / f"{NAME}-plugin.zip", files)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "references").mkdir(parents=True)
-    index = []
+    index, statuses, pages = [], [], []
 
     for level, slug in LEVELS.items():
         rel = f"levels/{slug}.md"
@@ -87,6 +126,9 @@ def main():
         # Lesson files are opened one at a time, so each carries the level status.
         status = re.search(r"^> \*\*.*(?:\n>.*)*", page, re.M)
         note = status.group(0) if status else "> **Status:** Ready. No robot hardware needed."
+        statuses.append(f"- **Level {level}:** "
+                        + re.sub(r"\s*\n> ?", " ", note[2:]).replace("**", ""))
+        pages += [f"**{title(page)}**", "", f"- [Level {level} overview]({RAW}{rel})"]
         name = f"level-{level}-overview.md"
         write(name, rel, page)
         index += [f"**Level {level}**", "", f"- `references/{name}`: {title(page)}"]
@@ -96,17 +138,22 @@ def main():
             number, topic = lesson.name.split("-", 1)
             rel = f"{folder}/{lesson.name}/README.md"
             body = course_page(rel)
+            pages.append(f"- [{title(body)}]({RAW}{rel})")
             for java in sorted(lesson.rglob("*.java")):
+                pages.append(f"  - [{java.name}]({RAW}{java.relative_to(ROOT).as_posix()})")
                 body += (f"\n\n## Starter code: `{java.relative_to(ROOT).as_posix()}`\n\n"
                          f"```java\n{read(java).rstrip()}\n```\n")
             name = f"{level}.{int(number)}-{topic}.md"
             write(name, rel, body, note)
             index.append(f"- `references/{name}`: {title(body)}")
         index.append("")
+        pages.append("")
 
+    pages += ["**Setup and workflow guides**", ""]
     index += ["**Setup, workflow, and course guides**", ""]
     for rel in GUIDES:
         page = course_page(rel)
+        pages.append(f"- [{title(page)}]({RAW}{rel})")
         name = "guide-" + Path(rel).stem.lower().replace("_", "-") + ".md"
         write(name, rel, page)
         index.append(f"- `references/{name}`: {title(page)} (`{rel}`)")
@@ -120,21 +167,24 @@ def main():
         write(name, f"FTC-SDK-11.2.1/external/samples/{rel}", text)
         index.append(f"- `references/{name}`: `{rel}`")
 
-    skill = read(ROOT / "tutor-skill/SKILL.template.md")
-    skill = skill.replace("{{INDEX}}", "\n".join(index))
-    skill = skill.replace(
-        "{{RULES}}", read(ROOT / "claude-project/STUDENT_TUTOR_INSTRUCTIONS.md").rstrip())
-    (OUT / "SKILL.md").write_text(skill.rstrip() + "\n", encoding="utf-8")
+    rules = read(ROOT / "claude-project/STUDENT_TUTOR_INSTRUCTIONS.md").rstrip()
 
-    archive = OUT.parent / f"{NAME}.zip"
-    files = sorted(p for p in OUT.rglob("*") if p.is_file())
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
-        for path in files:
-            info = zipfile.ZipInfo(path.relative_to(OUT.parent).as_posix())
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o100644 << 16  # readable on every platform
-            bundle.writestr(info, path.read_bytes())
-    print(f"Built {archive} ({len(files)} files, {archive.stat().st_size // 1024} KB)")
+    def fill(template, **parts):
+        text = read(ROOT / "tutor-skill" / template)
+        for key, value in dict(parts, RULES=rules).items():
+            text = text.replace("{{" + key + "}}", value)
+        return text.rstrip() + "\n"
+
+    (OUT / "SKILL.md").write_text(
+        fill("SKILL.template.md", INDEX="\n".join(index)), encoding="utf-8")
+    (ROOT / "AI_TUTOR.md").write_text(
+        fill("AI_TUTOR.template.md", STATUS="\n".join(statuses), PAGES="\n".join(pages)),
+        encoding="utf-8")
+
+    skill_files = {p.relative_to(OUT.parent).as_posix(): p.read_bytes()
+                   for p in OUT.rglob("*") if p.is_file()}
+    make_zip(OUT.parent / f"{NAME}.zip", skill_files)
+    build_plugin(skill_files)
 
 
 if __name__ == "__main__":

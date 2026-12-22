@@ -4,6 +4,7 @@
 
 * [Welcome](README.md)
 * [Set Up Your Computer](GETTING_STARTED.md)
+* [Start the AI Tutor](docs/start-ai-tutor.md)
 * [Your Robotics Programming Roadmap](PROGRAM_ROADMAP.md)
 * [How the Lessons Work](docs/student-workflow.md)
 * [What You Will Learn in Level 1](CURRICULUM.md)
